@@ -27,30 +27,58 @@
     },
     {
       "id": "gltf",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "openpbr",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "sketchup-releases",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "layout-dimensions",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "sketchup-glb",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "antigravity-mcp",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "meshy-api",
+      "status": "Unchanged"
+    },
+    {
+      "id": "humanoit",
+      "status": "Baseline"
+    },
+    {
+      "id": "mediapipe",
+      "status": "Baseline"
+    },
+    {
+      "id": "opencv",
+      "status": "Baseline"
+    },
+    {
+      "id": "muskemo",
+      "status": "Baseline"
+    },
+    {
+      "id": "anny",
+      "status": "Baseline"
+    },
+    {
+      "id": "mpfb2",
+      "status": "Baseline"
+    },
+    {
+      "id": "smpl-x",
       "status": "Baseline"
     },
     {
@@ -221,10 +249,120 @@
         "digest": "9f0d0edda8fc09c22230506fb41d23567326491db82a8c743696c9b52455ecce"
       }
     },
+    "humanoit": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "959065747c8c8a414a30b73dd648870ffa357086",
+        "watch": {
+          "src": "e8f7e6c91c4c6a55ec4f3e6880607e1e3d1c7438",
+          "companion": "30b82fd4cb7005d92223f0de36d9c40b4985a055",
+          "mcp": "8b9084214721377532d1b7bf4778c2784becb652",
+          "skills": "9a802a9a97fa430e9964a2b4fb31b75259d81d83",
+          "package.json": "ecf374e7317e5e2feca3fd1d9a9fc5c94376753e",
+          "package-lock.json": "05746d2df50b69eff83f76341e3d8f708aeb597d",
+          "LICENSE": "355e8f35f3bc994845e7bc780510f2d56184793d",
+          "LICENSES.md": "1e93a0ff1b5699ad95699314a2f5b9651b1869a8",
+          "public/licenses": "cc1e0c12911d4f390e2b779747658934c972939a"
+        },
+        "release": null,
+        "package": "1.7.0",
+        "licence": "MIT"
+      }
+    },
+    "mediapipe": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "e06e573c6da2e06f446f6d05897c0666d6e4f907",
+        "watch": {
+          "mediapipe/tasks/cc/vision/pose_landmarker": "e5385fe9e9c906acd3dad43c3f3628ae5dd0d40d",
+          "mediapipe/tasks/cc/vision/face_landmarker": "cda9f947126f15410cf0399e3b6ec4c155561d2f",
+          "mediapipe/tasks/python/vision/pose_landmarker.py": "b14deaae34f8087cb4a3a6b806c6065cd051b466",
+          "mediapipe/tasks/python/vision/face_landmarker.py": "94bea58972dcf2796bbf676ac1d6978106ea23b6",
+          "mediapipe/tasks/web/vision/pose_landmarker": "b667854e24ba8044515d8fe9c15d7d505be1da34",
+          "mediapipe/tasks/web/vision/face_landmarker": "d6d0970e848a0a68f49cc4bc74b4ada9cdf5895c",
+          "mediapipe/tasks/python/core": "52078af0756e3a93bb80e85b4a3857af46b768d7",
+          "LICENSE": "0e03e3911e0ac02c72ed527b34efe250f0fb9bef"
+        },
+        "release": "v1.5.0"
+      }
+    },
+    "opencv": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "1f6d728c70116fd181857fcab515979436826a22",
+        "watch": {
+          "modules/core/include/opencv2/core/version.hpp": "476b93df06b05b6f45e46dd653aa0f0b5757e1fd",
+          "modules/videoio": "04115a70d0dc8378ea3176dec40c8143e2e6e458",
+          "modules/video": "73773e7c627dfc2b61a7e418ed867159bba94c28",
+          "modules/imgproc": "62d2914c0b0aec264bf93cadbe971e2a7165cebe",
+          "modules/imgcodecs": "972529c81c275d20be399c870bb3c7b56bb62bef",
+          "modules/calib": "6868519411d1ad4980741a0ca421a48004ac5de9",
+          "modules/python": "2fd7cda388697b43df57931a7690a4d5c89b8149",
+          "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "COPYRIGHT": "d3b233036b4a3a78a0813edd084061ae51ddb7b0"
+        },
+        "release": "5.1.0"
+      }
+    },
+    "muskemo": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "d8b76d8376c0935433ca8452b5cefff82fb63038",
+        "watch": {
+          "__init__.py": "8bdab10371d36e1471db4b5a2419c3ca26511bde",
+          "scripts": "fbd9e144de05f66e04986c4d8a55cba06fdd24db",
+          "MuSkeMo manual": "629a1e0d23521e976b67dd306db2c182f4e70a4d",
+          "MuSkeMo utilities": "c3309adaa09657cabaf32e0a51801f206d7db18d",
+          "README.md": "12aeedb49de71d16f6244ce5ade4f7e4114ce49f",
+          "citation.cff": "cac76977508de8f6c6c043f4d9fb8b71f35b1982"
+        },
+        "release": "v0.9.86---Blender-5.2-support-and-new-features"
+      }
+    },
+    "anny": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "8f35dc2df1c4062fd2fae86734f9705de50c0c2b",
+        "watch": {
+          "src/anny": "292423f5bb2d11a050e9a7a91e895dcd28b530d7",
+          "pyproject.toml": "09c15cdb800ba2ba03532decd40ec2adab4a0b77",
+          "CHANGELOG.md": "69a0b888c664bdab675ea5a4915be9e116b6001e",
+          "README.md": "3c47d0beb042845b98877c559e73b26e93098d14",
+          "LICENSE": "659df360722e536ba63191f32a691a05d28816f5"
+        },
+        "release": null,
+        "changelog": "v0.6.2"
+      }
+    },
+    "mpfb2": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "113dd36d0fc07068651ce4a9b12e9afd437e0f8e",
+        "watch": {
+          "src/mpfb": "a453d4e75ef84ac365f7b72107f2f07dfef8e67d",
+          "docs": "12aaff45f208a8d2fbc3d65a8f4acd488e1f3fa3",
+          "README.md": "a606031638d7e50f2efe2968ff3b81bd46dc7e90",
+          "LICENSE.md": "88cf832acc18dd64fd27ff2efb84625718bf2201",
+          "LICENSE.CODE.md": "85c7c6967647e2e085d7fb803c38695d049bc3e2",
+          "LICENSE.ASSETS.md": "f3ede1fc3318f8d794e2cb51924186c62f02f71a"
+        },
+        "release": "v2.0.18"
+      }
+    },
+    "smpl-x": {
+      "verified": "2027-01-01",
+      "value": {
+        "pages": {
+          "project": "73b967b16a92a0a64643bdab33bb4aa5ea69fb0e4c6d5880a75e885f37f05804",
+          "model": "ae548b4722d08c7e84104b7a86994d4df9b3fd0cd90c756051df34288671b400",
+          "body": "37979f1b33d1724a40d09bd52ff7fdc81294b2857623dff280c55fe4935bfae0"
+        }
+      }
+    },
     "agents-sdk": {
       "verified": "2027-01-01",
       "value": {
-        "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+        "commit": "15df15ea3d3958eee09cf4a2ab16494335f2cde5",
         "watch": {
           "src/agents": "00001328e0f10ec415dffe1fe0e8143457b375cd",
           "docs/human_in_the_loop.md": "918e789f9f4f1ec7837628c873bbbc1c912ba3a2",
