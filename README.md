@@ -4,7 +4,7 @@
 
 [Latest report](STATUS.md) · [Machine-readable catalogue](catalogue.json) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-This catalogue follows ten public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
+This catalogue follows 17 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
 
 ## P1 · Common standards and tools
 
@@ -16,6 +16,18 @@ This catalogue follows ten public references for people who build and test AI-as
 | [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) | Do a client and a tool server agree on a protocol version? |
 | [OpenAI Plugins](https://github.com/openai/plugins) · [Google Drive example](https://github.com/openai/plugins/tree/main/plugins/google-drive) | Can a reviewer identify the skills and app connections a package requires? |
 | [Plugin Eval](https://github.com/openai/plugins/tree/main/plugins/plugin-eval) | Does removing repeated instructions reduce a sample skill's size while preserving its required steps? |
+
+## P1 · 3D exchange, drawings and integrations
+
+| Source | What to check |
+| --- | --- |
+| [Khronos glTF](https://github.com/KhronosGroup/glTF) | Do scale, axes and material extensions survive a GLB round trip? |
+| [OpenPBR](https://github.com/AcademySoftwareFoundation/OpenPBR) | Does the same test material retain its roughness, base colour and metalness across renderers? |
+| [SketchUp release notes](https://help.sketchup.com/en/release-notes) | Which import, export and drawing checks need to run again after a desktop update? |
+| [LayOut dimensions](https://help.sketchup.com/en/layout/marking-dimensions) | When a model length changes, does the linked dimension still measure the intended endpoints? |
+| [SketchUp GLB export](https://help.sketchup.com/en/sketchup/working-gltf-files) | Does a SketchUp export open in Blender with the expected units, orientation, geometry and textures? |
+| [Google Antigravity MCP](https://antigravity.google/docs/mcp/) | Does a sample connection expose only the intended tools? |
+| [Meshy API deprecations](https://docs.meshy.ai/en/api/deprecations) | Which models or parameters need a replacement test before their retirement date? |
 
 ## P2 · Specialist references
 
@@ -35,11 +47,18 @@ GitHub Actions runs at **9 am Melbourne time** each day, including daylight savi
 | Result | Meaning |
 | --- | --- |
 | Baseline | The first successful observation for a source. |
-| Unchanged | The watched files, folders, release and version fields still match the previous observation. |
+| Unchanged | The monitored files, versions or page details still match the previous observation. |
 | Changed | Review the listed differences. A new upstream commit by itself does not establish a new release. |
 | Unavailable | The check could not verify this source. The previous verified values remain visible. The workflow signals a failure and retries at the next run. |
 
-The [catalogue](catalogue.json) records the reference selected for review, the paths to check and licence notes. The [observation log](state.json) records the last successful measurements and the 30 most recent changes. Git history retains earlier reports. The check uses public GitHub metadata, package version and licence declarations, and the revision dates on two SketchUp articles. Dates can miss unannounced edits. The example tests above are for human evaluation. The daily job checks for updates and does not run external projects or certify their behaviour.
+The [catalogue](catalogue.json) records the reference selected for review, the paths to check and licence notes. The [observation log](state.json) records the last successful measurements and the 30 most recent changes. Git history retains earlier reports. The questions above are for human review. Monitoring does not run external projects or certify their behaviour.
+
+### What triggers a review
+
+- **GitHub sources** use the listed paths, package metadata and release tags where applicable. For glTF, the monitor follows the specification, Khronos extensions, README and licence files. The GitHub release feed still lists a legacy draft. The report labels the reference specification separately from the observed commit.
+- **SketchUp Desktop** compares the complete set of published versions, including patches to older series. The table displays the highest version listed.
+- **SketchUp and LayOut help** use the publisher's revision dates for tags, scenes, dimensions and GLB export. Edits that leave the date unchanged may go undetected.
+- **Google Antigravity and Meshy** use a SHA-256 fingerprint of the [MCP guide in Markdown](https://antigravity.google/docs/mcp.md) and the visible deprecation notice text respectively. The report shows the first 12 characters for comparison. A changed fingerprint prompts a review of the linked page. The observation log contains no copies of the articles.
 
 ## Reproduce the checks
 

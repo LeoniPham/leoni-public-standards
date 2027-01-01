@@ -1,5 +1,6 @@
 // Read public metadata only. Upstream code and instructions are never executed.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -7,7 +8,30 @@ const api = 'https://api.github.com/repos/';
 const day = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Melbourne' }).format(new Date());
 const safeVersion = /^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,79}$/;
 const sha = /^[a-f0-9]{40}$/;
-const sketchUp = 'https://help.sketchup.com/en/sketchup/';
+// Only these exact publisher pages can be fetched outside the GitHub API.
+const publishers = new Map([
+  ['sketchup-releases', [
+    'https://help.sketchup.com/en/release-notes'
+  ]],
+  ['layout-dimensions', [
+    'https://help.sketchup.com/en/layout/marking-dimensions'
+  ]],
+  ['sketchup-glb', [
+    'https://help.sketchup.com/en/sketchup/working-gltf-files'
+  ]],
+  ['antigravity-mcp', [
+    'https://antigravity.google/docs/mcp/',
+    'https://antigravity.google/docs/mcp.md'
+  ]],
+  ['meshy-api', [
+    'https://docs.meshy.ai/en/api/deprecations'
+  ]],
+  ['sketchup', [
+    'https://help.sketchup.com/en/sketchup/controlling-visibility-tags',
+    'https://help.sketchup.com/en/sketchup/creating-scenes'
+  ]]
+]);
+const allowedPages = new Set([...publishers.values()].flat());
 
 function requireValue(test, message) {
   if (!test) throw new Error(message);
@@ -21,8 +45,9 @@ export function validate(sources) {
     ids.add(s.id);
     requireValue(['P1','P2'].includes(s.priority) && s.title && s.reference && s.licenceNote, 'Missing catalogue metadata');
     requireValue(s.links.length && s.links.every(x => new URL(x).protocol === 'https:'), 'Expected HTTPS links');
-    if (s.id === 'sketchup') {
-      requireValue(s.links.length === 2 && s.links.every(x => x.startsWith(sketchUp)), 'Unexpected vendor URL');
+    const pages = publishers.get(s.id);
+    if (pages) {
+      requireValue(!s.repo && s.links.length === pages.length && s.links.every((x, i) => x === pages[i]), 'Unexpected vendor URL');
     } else {
       requireValue(/^[\w-]+\/[\w.-]+$/.test(s.repo) && !s.repo.includes('..'), 'Invalid public repository');
       const paths = s.manifest ? [...s.watch, s.manifest] : s.watch;
@@ -33,13 +58,13 @@ export function validate(sources) {
 
 async function get(url) {
   const github = url.startsWith(api);
-  requireValue(github || url.startsWith(sketchUp), 'Unknown destination');
+  requireValue(github || allowedPages.has(url), 'Unknown destination');
   const headers = { 'User-Agent': 'LEONI-Public-Standards/1.0 (public reference check)' };
   if (github) {
     headers.Accept = 'application/vnd.github+json';
     if (process.env.GH_TOKEN) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN;
   } else {
-    headers.Accept = 'text/html';
+    headers.Accept = url.endsWith('.md') ? 'text/markdown, text/plain;q=0.9' : 'text/html';
     headers['Accept-Language'] = 'en-AU,en;q=0.9';
   }
   let failure = 'Request failed';
@@ -62,11 +87,38 @@ async function get(url) {
   throw new Error(failure);
 }
 
+function visibleText(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;|&#xA0;/gi, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function desktopReleases(html) {
+  // The version list can contain duplicates, nested patch versions and older series.
+  const matches = visibleText(html).matchAll(/\bSketchUp\s+Desktop\s+(20\d\d(?:\.\d+){1,3})\b/gi);
+  const versions = [...new Set(Array.from(matches, m => m[1]))];
+  requireValue(versions.length > 0, 'Check SketchUp release index');
+  return versions.sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+}
+
+function documentDigest(id, body) {
+  let text;
+  if (id === 'antigravity-mcp') {
+    text = body.replace(/\r\n?/g, '\n').trim();
+    requireValue(/^#\s+.*\bMCP\b/im.test(text) && /Antigravity/i.test(text) && /MCP server/i.test(text), 'Check Antigravity MCP guide');
+  } else {
+    const article = body.match(/<(article|main)\b[^>]*>([\s\S]*?)<\/\1\s*>/i)?.[2] ?? body;
+    text = visibleText(article.replace(/<(nav|aside|footer|header)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' '));
+    requireValue(/deprecat/i.test(text) && /retire/i.test(text) && /meshy[-\s]/i.test(text), 'Check Meshy deprecation notices');
+  }
+  requireValue(text.length > 300, 'Check incomplete document');
+  return createHash('sha256').update(text).digest('hex');
+}
+
 export function pageDate(html) {
   // Use the publisher's revision date. Navigation and cookie-banner changes are irrelevant.
-  const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ')
-    .replace(/&nbsp;|&#160;|\s+/g,' ');
+  const text = visibleText(html);
   const shown = text.match(/last\s+updated\s*:?\s*([a-z]{3,9}\s+\d{1,2},?\s+\d{4}|\d{4}-\d\d-\d\d)/i);
   const structured = html.match(/"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)/i)
     || html.match(/(?:article:modified_time|dateModified)["'][^>]*?content=["'](\d{4}-\d\d-\d\d)/i);
@@ -86,7 +138,8 @@ async function publicTree(repo, request) {
   requireValue(sha.test(commit), 'Invalid source revision');
   const data = await request(root + '/git/trees/' + commit + '?recursive=1');
   requireValue(!data.truncated && Array.isArray(data.tree), 'Incomplete source tree');
-  const release = await request(root + '/releases/latest');
+  // The glTF feed points to a legacy draft. Track the specification files directly.
+  const release = repo === 'KhronosGroup/glTF' ? null : await request(root + '/releases/latest');
   if (release) requireValue(safeVersion.test(release.tag_name), 'Check release tag format');
   return { commit, paths: new Map(data.tree.map(p => [p.path, p.sha])), release: release?.tag_name ?? null };
 }
@@ -96,6 +149,16 @@ async function observe(s, request, trees) {
     const tags = pageDate(await request(s.links[0]));
     const scenes = pageDate(await request(s.links[1]));
     return { tags, scenes };
+  }
+  if (s.id === 'sketchup-releases') {
+    return { versions: desktopReleases(await request(s.links[0])) };
+  }
+  if (s.id === 'layout-dimensions' || s.id === 'sketchup-glb') {
+    return { updated: pageDate(await request(s.links[0])) };
+  }
+  if (s.id === 'antigravity-mcp' || s.id === 'meshy-api') {
+    // Prefer the documentation publisher's Markdown representation when available.
+    return { digest: documentDigest(s.id, await request(s.links.at(-1))) };
   }
   if (!trees.has(s.repo)) trees.set(s.repo, publicTree(s.repo, request));
   const { commit, paths, release } = await trees.get(s.repo);
@@ -121,8 +184,13 @@ async function observe(s, request, trees) {
 export function difference(old, fresh) {
   if (!old) return [];
   const changes = [];
-  for (const key of ['release', 'plugin', 'licence', 'tags', 'scenes']) {
+  for (const key of ['release', 'plugin', 'licence', 'tags', 'scenes', 'updated']) {
     if (old[key] !== fresh[key]) changes.push(key + ' ' + (old[key] ?? 'none') + ' → ' + (fresh[key] ?? 'none'));
+  }
+  if (old.digest !== fresh.digest) changes.push('Document content changed');
+  if (fresh.versions && old.versions) {
+    for (const v of fresh.versions) if (!old.versions.includes(v)) changes.push('Listed ' + v);
+    for (const v of old.versions) if (!fresh.versions.includes(v)) changes.push('Removed ' + v);
   }
   for (const p of new Set([...Object.keys(old.watch ?? {}), ...Object.keys(fresh.watch ?? {})])) {
     if (old.watch?.[p] !== fresh.watch?.[p]) changes.push(p);
@@ -182,8 +250,14 @@ export function report(sources, result) {
     let observed = 'Pending';
     if (v?.commit) {
       const link = '[' + v.commit.slice(0, 8) + '](https://github.com/' + s.repo + '/tree/' + v.commit + ')';
-      observed = [v.plugin && 'Plugin ' + v.plugin, v.release && 'Release ' + v.release, link].filter(Boolean).join(' · ');
-    } else if (v) {
+      observed = [s.id === 'gltf' && 'Reference ' + s.reference, v.plugin && 'Plugin ' + v.plugin, v.release && 'Release ' + v.release, link].filter(Boolean).join(' · ');
+    } else if (v?.versions) {
+      observed = 'Desktop ' + v.versions[0] + ' · ' + v.versions.length + ' versions listed';
+    } else if (v?.updated) {
+      observed = 'Updated ' + v.updated;
+    } else if (v?.digest) {
+      observed = 'Content ' + v.digest.slice(0, 12);
+    } else if (v?.tags && v.scenes) {
       observed = 'Tags ' + v.tags + ' · Scenes ' + v.scenes;
     }
     lines.push('| [' + s.title + '](' + s.links[0] + ') | ' + check.status + ' | ' + (last?.verified ?? '—') + ' | ' + observed + ' |');
@@ -199,7 +273,7 @@ export function report(sources, result) {
     const link = item.compare ? ' · [Compare revisions](' + item.compare + ')' : '';
     lines.push('- ' + item.date + ' · **' + label + '** — ' + item.differences.join(', ') + link);
   }
-  lines.push('', 'The revision identifies the source snapshot inspected. Only the paths and release information listed in the catalogue affect the result. SketchUp dates come from the two vendor articles.', '');
+  lines.push('', 'Git revisions identify the snapshots checked. For documentation, the monitor compares the published version list, revision dates or content fingerprints. See [what triggers a review](README.md#what-triggers-a-review).', '');
   return lines.join('\n');
 }
 

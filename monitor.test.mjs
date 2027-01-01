@@ -70,3 +70,78 @@ test('vendor dates tolerate markup, but never a blank or challenge page', async 
   assert.equal(recovered.records.sketchup.value.tags, date);
   assert.equal(recovered.checks[1].status, 'Baseline');
 });
+
+test('P1 sources have exact destinations and vendor requests carry no GitHub credentials', async t => {
+  const ids = ['gltf', 'openpbr', 'sketchup-releases', 'layout-dimensions', 'sketchup-glb', 'antigravity-mcp', 'meshy-api'];
+  for (const s of ids.map(item)) {
+    assert.equal(s.priority, 'P1');
+    if (!s.repo) assert.throws(() => validate([{ ...s, links: [...s.links, 'https://example.org/'] }]));
+  }
+  const original = process.env.GH_TOKEN;
+  process.env.GH_TOKEN = 'test-only';
+  t.after(() => {
+    if (original === undefined) delete process.env.GH_TOKEN;
+    else process.env.GH_TOKEN = original;
+  });
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    calls.push({ url, auth: opts.headers.Authorization, redirect: opts.redirect });
+    return new Response('Last updated: 2026-09-29');
+  });
+  const pages = [item('layout-dimensions'), item('sketchup-glb')];
+  const before = await scan(pages, {}, undefined, date);
+  assert.deepEqual(calls, pages.map(s => ({ url: s.links[0], auth: undefined, redirect: 'error' })));
+  assert.match(report(pages, before), /Updated 2026-09-29/);
+  const after = await scan(pages, before, () => 'Last updated: Jan 1, 2027', date);
+  assert.deepEqual(after.checks.map(c => c.status), ['Changed', 'Changed']);
+});
+
+test('glTF watches the specification instead of reporting an obsolete draft as current', async () => {
+  const s = item('gltf');
+  const fixture = hash => async url => {
+    if (url.endsWith(s.repo)) return { full_name: s.repo, private: false, default_branch: 'main' };
+    if (url.endsWith('/branches/main')) return { commit: { sha: hash } };
+    if (url.endsWith('?recursive=1')) return { tree: s.watch.map(path => ({ path, sha: path === 'specification' ? hash : commit })) };
+    if (url.endsWith('/releases/latest')) return { tag_name: 'v1.0-draft2' };
+    throw Error('Unexpected request');
+  };
+  const before = await scan([s], {}, fixture(commit), date);
+  const after = await scan([s], before, fixture(next), date);
+  assert.deepEqual(after.changes[0].differences, ['specification']);
+  assert.match(report([s], after), /Reference 2.0/);
+  assert.doesNotMatch(report([s], after), /draft/);
+});
+
+test('Desktop releases sort numerically, deduplicate links and detect patches to older versions', async () => {
+  const pages = [item('sketchup-releases')];
+  const html = '<script>SketchUp Desktop 2099.0</script><nav>SketchUp Desktop 2027.0.9 ' +
+    '<a>SketchUp <b>Desktop</b> 2027.0.10</a> SketchUp Desktop 2027.0.9</nav>';
+  const before = await scan(pages, {}, () => html, date);
+  assert.deepEqual(before.records[pages[0].id].value.versions, ['2027.0.10','2027.0.9']);
+  const after = await scan(pages, before, () => html + ' SketchUp Desktop 2026.2.1', date);
+  assert.deepEqual(after.changes[0].differences, ['Listed 2026.2.1']);
+  assert.match(report(pages, after), /Desktop 2027.0.10/);
+  const partial = await scan(pages, after, () => '<p>Loading</p>', date);
+  assert.equal(partial.checks[0].status, 'Unavailable');
+  assert.deepEqual(partial.records, after.records);
+});
+
+test('publisher fingerprints ignore navigation, flag edits and retain good data after empty pages', async () => {
+  const pages = [item('antigravity-mcp'), item('meshy-api')];
+  const docs = (edit, nav) => url => {
+    const line = 'Documentation example. '.repeat(20) + edit;
+    if (url.endsWith('/mcp.md')) return '# Model Context Protocol (MCP)\nAntigravity MCP server\n' + line;
+    return '<main><nav>' + nav + '</nav><h1>Deprecations</h1>Meshy model retirements ' + line + '</main>';
+  };
+  const before = await scan(pages, {}, docs('A', 'today'), date);
+  const same = await scan(pages, before, docs('A', 'tomorrow'), date);
+  assert.deepEqual(same.checks.map(c => c.status), ['Unchanged', 'Unchanged']);
+  const changed = await scan(pages, same, docs('B', 'today'), date);
+  assert.equal(changed.changes.length, 2);
+  assert.match(report(pages, changed), /Content [a-f0-9]{12}/);
+  assert.doesNotMatch(JSON.stringify(changed), /Documentation example/);
+  const partial = await scan(pages, changed, () => '<html>Loading...</html>', '2027-01-02');
+  assert.deepEqual(partial.records, changed.records);
+  assert.deepEqual(partial.checks.map(c => c.status), ['Unavailable', 'Unavailable']);
+  assert.doesNotMatch(report(pages, partial), /undefined/);
+});

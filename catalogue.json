@@ -108,6 +108,108 @@
     "manifest": "plugins/plugin-eval/.codex-plugin/plugin.json"
   },
   {
+    "id": "gltf",
+    "priority": "P1",
+    "title": "Khronos glTF",
+    "kind": "3D asset specification",
+    "links": [
+      "https://github.com/KhronosGroup/glTF"
+    ],
+    "example": "Check scale, axes and material extensions after exporting and reopening a GLB file.",
+    "reference": "2.0",
+    "licenceNote": "See LICENSE.adoc, COPYING.adoc and LICENSES for terms by document and component.",
+    "repo": "KhronosGroup/glTF",
+    "watch": [
+      "specification",
+      "extensions/2.0/Khronos",
+      "README.md",
+      "LICENSE.adoc",
+      "COPYING.adoc",
+      "LICENSES"
+    ]
+  },
+  {
+    "id": "openpbr",
+    "priority": "P1",
+    "title": "OpenPBR",
+    "kind": "material specification and reference implementation",
+    "links": [
+      "https://github.com/AcademySoftwareFoundation/OpenPBR"
+    ],
+    "example": "Compare roughness, base colour and metalness on the same test material in two renderers.",
+    "reference": "v1.1.2",
+    "licenceNote": "Apache-2.0. Check third-party material separately.",
+    "repo": "AcademySoftwareFoundation/OpenPBR",
+    "watch": [
+      "index.html",
+      "parametrization.md.html",
+      "reference",
+      "CHANGELOG.md",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "sketchup-releases",
+    "priority": "P1",
+    "title": "SketchUp release notes",
+    "kind": "desktop release index",
+    "links": [
+      "https://help.sketchup.com/en/release-notes"
+    ],
+    "example": "Identify which import, export and drawing checks to repeat for a new desktop release.",
+    "reference": "2027.0.3",
+    "licenceNote": "Vendor documentation. Link and revision metadata only."
+  },
+  {
+    "id": "layout-dimensions",
+    "priority": "P1",
+    "title": "LayOut dimensions",
+    "kind": "vendor guidance",
+    "links": [
+      "https://help.sketchup.com/en/layout/marking-dimensions"
+    ],
+    "example": "Change a known model length and verify that the linked dimension still measures the intended endpoints.",
+    "reference": "2026-09-29",
+    "licenceNote": "Vendor documentation. Link and revision metadata only."
+  },
+  {
+    "id": "sketchup-glb",
+    "priority": "P1",
+    "title": "SketchUp GLB export",
+    "kind": "vendor guidance",
+    "links": [
+      "https://help.sketchup.com/en/sketchup/working-gltf-files"
+    ],
+    "example": "Open a SketchUp GLB in Blender and compare its units, orientation, geometry and textures with the source.",
+    "reference": "2026-09-29",
+    "licenceNote": "Vendor documentation. Link and revision metadata only."
+  },
+  {
+    "id": "antigravity-mcp",
+    "priority": "P1",
+    "title": "Google Antigravity MCP",
+    "kind": "tool integration guidance",
+    "links": [
+      "https://antigravity.google/docs/mcp/",
+      "https://antigravity.google/docs/mcp.md"
+    ],
+    "example": "Check that a sample MCP connection exposes only the intended tools.",
+    "reference": "MCP documentation, 2027-01-01",
+    "licenceNote": "Vendor documentation. Link and revision metadata only."
+  },
+  {
+    "id": "meshy-api",
+    "priority": "P1",
+    "title": "Meshy API deprecations",
+    "kind": "API retirement notices",
+    "links": [
+      "https://docs.meshy.ai/en/api/deprecations"
+    ],
+    "example": "Identify retiring models and parameters, then test their replacements before the published deadline.",
+    "reference": "Deprecation notices, 2027-01-01",
+    "licenceNote": "Vendor documentation. Link and revision metadata only."
+  },
+  {
     "id": "agents-sdk",
     "priority": "P2",
     "title": "Agents SDK for Python",
