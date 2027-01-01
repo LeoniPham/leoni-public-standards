@@ -4,7 +4,7 @@
 
 [Latest report](STATUS.md) · [Machine-readable catalogue](catalogue.json) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-This catalogue follows nine public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
+This catalogue follows ten public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
 
 ## P1 · Common standards and tools
 
@@ -23,7 +23,10 @@ This catalogue follows nine public references for people who build and test AI-a
 | --- | --- |
 | [Agents SDK for Python](https://github.com/openai/openai-agents-python) | When a paused task resumes, does its pending approval still belong to the correct agent? |
 | SketchUp [tags](https://help.sketchup.com/en/sketchup/controlling-visibility-tags) and [scenes](https://help.sketchup.com/en/sketchup/creating-scenes) | Does each scene retain its intended visibility after reopening a sample model? |
+| [Blender](https://github.com/blender/blender) · source mirror | After a scripted render and glTF round trip, does an imported model retain its scale, orientation and materials? |
 | [Physical Engineering](https://github.com/openai/community-plugins/tree/main/plugins/physical-engineering) · preview | Which clearance tests need to be repeated after an assembly changes? |
+
+For Blender, the report tracks the official source mirror. A revision identifies a development snapshot. Check the [Blender downloads page](https://www.blender.org/download/) for stable builds.
 
 ## Reading the daily report
 

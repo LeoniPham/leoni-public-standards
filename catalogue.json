@@ -155,5 +155,30 @@
       "LICENSE"
     ],
     "manifest": "plugins/physical-engineering/.codex-plugin/plugin.json"
+  },
+  {
+    "id": "blender",
+    "priority": "P2",
+    "title": "Blender",
+    "kind": "3D creation software, official source mirror",
+    "links": [
+      "https://github.com/blender/blender",
+      "https://projects.blender.org/blender/blender"
+    ],
+    "example": "Import a sample model, render it with a Python script and export it as glTF. Check scale, orientation and materials after reimport.",
+    "reference": "0b1a7e06ba6e68b1676ff6a9835ed1923fa5b18a",
+    "licenceNote": "GPLv3 for Blender as a whole. Check individual files for compatible terms.",
+    "repo": "blender/blender",
+    "watch": [
+      "source/blender/blenkernel/BKE_blender_version.h",
+      "source/blender/io",
+      "scripts/addons_core/io_scene_fbx",
+      "scripts/addons_core/io_scene_gltf2",
+      "source/blender/python",
+      "scripts/modules/bpy",
+      "source/blender/render",
+      "intern/cycles",
+      "COPYING"
+    ]
   }
 ]
