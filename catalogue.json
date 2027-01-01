@@ -430,5 +430,29 @@
       "intern/cycles",
       "COPYING"
     ]
+  },
+  {
+    "id": "mhr",
+    "priority": "P1",
+    "title": "Meta MHR (Momentum Human Rig)",
+    "kind": "parametric 3D human model and animation rig",
+    "links": [
+      "https://github.com/facebookresearch/MHR"
+    ],
+    "example": "Export a squat and a facial expression to GLB. Reopen in Blender and compare joint positions, skin deformation and expression weights with the original poses.",
+    "reference": "v1.2.2",
+    "licenceNote": "Apache-2.0 for MHR. Check the terms for any third-party models used in conversions separately.",
+    "repo": "facebookresearch/MHR",
+    "watch": [
+      "mhr",
+      "docs/face-expressions.md",
+      "tools/mhr_export",
+      "tools/mhr_smpl_conversion",
+      "tools/mhr_LOD_conversion",
+      "scripts/convert_assets.py",
+      "pyproject.toml",
+      "README.md",
+      "LICENSE"
+    ]
   }
 ]

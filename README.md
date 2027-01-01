@@ -4,7 +4,7 @@
 
 [Latest report](STATUS.md) · [Machine-readable catalogue](catalogue.json) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-This catalogue follows 24 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
+This catalogue follows 25 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
 
 ## P1 · Common standards and tools
 
@@ -40,6 +40,7 @@ This catalogue follows 24 public references for people who build and test AI-ass
 | [Anny](https://github.com/naver/anny) | Do fixed parameters reproduce the same dimensions, joint locations and mesh topology? |
 | [MPFB2](https://github.com/makehumancommunity/mpfb2) | Does rebuilding a base mesh preserve its shape targets, bone weights and export scale? |
 | [SMPL-X](https://smpl-x.is.tue.mpg.de/) | Which integration or licence changes affect the model, software or exported bodies? |
+| [Meta MHR (Momentum Human Rig)](https://github.com/facebookresearch/MHR) | After GLB export to Blender, how closely do joint positions, skin deformation and facial expressions match the original poses? |
 
 A public link gives reviewers a place to check the terms for each component. Confirm rights to code, model data and exported assets separately before reuse.
 
