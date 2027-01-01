@@ -55,31 +55,31 @@
     },
     {
       "id": "humanoit",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "mediapipe",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "opencv",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "muskemo",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "anny",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "mpfb2",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "smpl-x",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "agents-sdk",
@@ -96,6 +96,10 @@
     {
       "id": "blender",
       "status": "Unchanged"
+    },
+    {
+      "id": "mhr",
+      "status": "Baseline"
     }
   ],
   "records": {
@@ -407,6 +411,24 @@
           "COPYING": "3be7c91320a650eb99fc4ebda1f5fab48c7dbea2"
         },
         "release": null
+      }
+    },
+    "mhr": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "f03a9bf60d630801093edf096de03d92eeea46cd",
+        "watch": {
+          "mhr": "c1c7bfeb54c0badb63ad9167d836fe4d32b5221e",
+          "docs/face-expressions.md": "acd1197740f93b904bb73188b1c9af45f693c76d",
+          "tools/mhr_export": "c9fd5fe19fa00902c6bc20a50dc8e0dc43390953",
+          "tools/mhr_smpl_conversion": "1f787da85b98ea41d6ab52afecd8ba454cc5fe23",
+          "tools/mhr_LOD_conversion": "fe1313e5a9345866dfc00243ed970033d7093a60",
+          "scripts/convert_assets.py": "1aeee6a8e6333608b68282c4ee16b5d65320e69d",
+          "pyproject.toml": "1d9b73dfb40bc4c2448a38f922a8f3465940fd21",
+          "README.md": "e17d498920d37db77e83b210e6ee192d8e4290d1",
+          "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        },
+        "release": "v1.2.2"
       }
     }
   },
