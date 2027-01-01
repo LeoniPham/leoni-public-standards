@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "checks": [
     {
       "id": "agents-md",
@@ -75,7 +75,7 @@
     },
     {
       "id": "mpfb2",
-      "status": "Unchanged"
+      "status": "Changed"
     },
     {
       "id": "smpl-x",
@@ -99,12 +99,12 @@
     },
     {
       "id": "mhr",
-      "status": "Baseline"
+      "status": "Unchanged"
     }
   ],
   "records": {
     "agents-md": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "d001185d792eb6402a58e4cbef1c228b309ec25d",
         "watch": {
@@ -117,7 +117,7 @@
       }
     },
     "agent-skills": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
         "watch": {
@@ -130,7 +130,7 @@
       }
     },
     "json-schema": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "0bc9898e168d9345fe978fedf4f30ce7d4ab171d",
         "watch": {
@@ -141,7 +141,7 @@
       }
     },
     "mcp": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "b01915d4bbce59b39f65a36a89282f40e72921a4",
         "watch": {
@@ -153,7 +153,7 @@
       }
     },
     "plugin-catalogue": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
         "watch": {
@@ -166,7 +166,7 @@
       }
     },
     "plugin-eval": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
         "watch": {
@@ -178,7 +178,7 @@
       }
     },
     "gltf": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "af88c0b9fedcdbf3357edf47b1155fa0d3a7c1e0",
         "watch": {
@@ -193,7 +193,7 @@
       }
     },
     "openpbr": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "51b14a8afa42441881254d22a5fe807a95f35591",
         "watch": {
@@ -207,7 +207,7 @@
       }
     },
     "sketchup-releases": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "versions": [
           "2027.0.3",
@@ -230,31 +230,31 @@
       }
     },
     "layout-dimensions": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "updated": "2026-09-29"
       }
     },
     "sketchup-glb": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "updated": "2026-09-29"
       }
     },
     "antigravity-mcp": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "digest": "6a6cb55202856084894923185b55296a0099775f49c63bd390cf5429ce005623"
       }
     },
     "meshy-api": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "digest": "9f0d0edda8fc09c22230506fb41d23567326491db82a8c743696c9b52455ecce"
       }
     },
     "humanoit": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "959065747c8c8a414a30b73dd648870ffa357086",
         "watch": {
@@ -274,7 +274,7 @@
       }
     },
     "mediapipe": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "e06e573c6da2e06f446f6d05897c0666d6e4f907",
         "watch": {
@@ -291,7 +291,7 @@
       }
     },
     "opencv": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "1f6d728c70116fd181857fcab515979436826a22",
         "watch": {
@@ -309,7 +309,7 @@
       }
     },
     "muskemo": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "d8b76d8376c0935433ca8452b5cefff82fb63038",
         "watch": {
@@ -324,7 +324,7 @@
       }
     },
     "anny": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "8f35dc2df1c4062fd2fae86734f9705de50c0c2b",
         "watch": {
@@ -339,12 +339,12 @@
       }
     },
     "mpfb2": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
-        "commit": "113dd36d0fc07068651ce4a9b12e9afd437e0f8e",
+        "commit": "3527e72fdb70c4f2669ba8456e906bcc01eea982",
         "watch": {
-          "src/mpfb": "a453d4e75ef84ac365f7b72107f2f07dfef8e67d",
-          "docs": "12aaff45f208a8d2fbc3d65a8f4acd488e1f3fa3",
+          "src/mpfb": "294c873f811be7f88d5fab14e50f387f77216fe5",
+          "docs": "968e305e2af52c93ca6d6cee51732defbaf82bd7",
           "README.md": "a606031638d7e50f2efe2968ff3b81bd46dc7e90",
           "LICENSE.md": "88cf832acc18dd64fd27ff2efb84625718bf2201",
           "LICENSE.CODE.md": "85c7c6967647e2e085d7fb803c38695d049bc3e2",
@@ -354,7 +354,7 @@
       }
     },
     "smpl-x": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "pages": {
           "project": "73b967b16a92a0a64643bdab33bb4aa5ea69fb0e4c6d5880a75e885f37f05804",
@@ -364,9 +364,9 @@
       }
     },
     "agents-sdk": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
-        "commit": "15df15ea3d3958eee09cf4a2ab16494335f2cde5",
+        "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
         "watch": {
           "src/agents": "00001328e0f10ec415dffe1fe0e8143457b375cd",
           "docs/human_in_the_loop.md": "918e789f9f4f1ec7837628c873bbbc1c912ba3a2",
@@ -376,14 +376,14 @@
       }
     },
     "sketchup": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "tags": "2026-11-10",
         "scenes": "2026-10-29"
       }
     },
     "physical-engineering": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "a90599f63c069bc34bc3898c8c6ac907962a6961",
         "watch": {
@@ -396,9 +396,9 @@
       }
     },
     "blender": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
-        "commit": "0b1a7e06ba6e68b1676ff6a9835ed1923fa5b18a",
+        "commit": "c35d17966fd05539ba55575f70ab0ab8902bbff1",
         "watch": {
           "source/blender/blenkernel/BKE_blender_version.h": "c1da9b29cf3c40f25be00e2c43249db33ca3c70b",
           "source/blender/io": "beab5a923dd85a04a9683b467ffea53cc0acaf59",
@@ -414,7 +414,7 @@
       }
     },
     "mhr": {
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "value": {
         "commit": "f03a9bf60d630801093edf096de03d92eeea46cd",
         "watch": {
@@ -432,5 +432,15 @@
       }
     }
   },
-  "changes": []
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "id": "mpfb2",
+      "differences": [
+        "src/mpfb",
+        "docs"
+      ],
+      "compare": "https://github.com/makehumancommunity/mpfb2/compare/113dd36d0fc07068651ce4a9b12e9afd437e0f8e...3527e72fdb70c4f2669ba8456e906bcc01eea982"
+    }
+  ]
 }
