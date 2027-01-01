@@ -36,6 +36,10 @@
     {
       "id": "physical-engineering",
       "status": "Unchanged"
+    },
+    {
+      "id": "blender",
+      "status": "Baseline"
     }
   ],
   "records": {
@@ -143,6 +147,24 @@
         "release": null,
         "plugin": "0.5.0-preview.3",
         "licence": "Apache-2.0"
+      }
+    },
+    "blender": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "0b1a7e06ba6e68b1676ff6a9835ed1923fa5b18a",
+        "watch": {
+          "source/blender/blenkernel/BKE_blender_version.h": "c1da9b29cf3c40f25be00e2c43249db33ca3c70b",
+          "source/blender/io": "beab5a923dd85a04a9683b467ffea53cc0acaf59",
+          "scripts/addons_core/io_scene_fbx": "5affc973d0c08f2f0fe96567f463a6bbac272972",
+          "scripts/addons_core/io_scene_gltf2": "c3573d26f600f4ae64abed57ca278e62c31cdc17",
+          "source/blender/python": "660a1a00f4386c93f846352ef93e41a6db8a9b6c",
+          "scripts/modules/bpy": "c135dd64b9e274d1c5fbd332ff917c80ddfb468a",
+          "source/blender/render": "37c97566e2affa7986708598e127bd061ad751ac",
+          "intern/cycles": "2fe3f2666a2e7d2ac18187c50aee91a31f30492b",
+          "COPYING": "3be7c91320a650eb99fc4ebda1f5fab48c7dbea2"
+        },
+        "release": null
       }
     }
   },
