@@ -1,0 +1,150 @@
+{
+  "date": "2027-01-01",
+  "checks": [
+    {
+      "id": "agents-md",
+      "status": "Baseline"
+    },
+    {
+      "id": "agent-skills",
+      "status": "Baseline"
+    },
+    {
+      "id": "json-schema",
+      "status": "Baseline"
+    },
+    {
+      "id": "mcp",
+      "status": "Baseline"
+    },
+    {
+      "id": "plugin-catalogue",
+      "status": "Baseline"
+    },
+    {
+      "id": "plugin-eval",
+      "status": "Baseline"
+    },
+    {
+      "id": "agents-sdk",
+      "status": "Baseline"
+    },
+    {
+      "id": "sketchup",
+      "status": "Baseline"
+    },
+    {
+      "id": "physical-engineering",
+      "status": "Baseline"
+    }
+  ],
+  "records": {
+    "agents-md": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "d001185d792eb6402a58e4cbef1c228b309ec25d",
+        "watch": {
+          "README.md": "8ce701e74909d5f08e2810380e0ff15f547aa0c8",
+          "pages": "716a4f3c17361661d12726d5f93345e48d2687b9",
+          "components": "1e6ad28df06fd678a6cc44c83c1f6e32e3d7a197",
+          "LICENSE": "e5ad2c5aa30343f143a5c418004ca1a8d2cfaff4"
+        },
+        "release": null
+      }
+    },
+    "agent-skills": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+        "watch": {
+          "docs/specification.mdx": "d9a2db099d905da8b879a5c6f996728073985279",
+          "skills-ref": "dc2d22177c5491d688ab4efc9833a622b97822ea",
+          "docs/LICENSE": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "LICENSE": "a20f4476df158a57a68409015ea607c738856f57"
+        },
+        "release": null
+      }
+    },
+    "json-schema": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "0bc9898e168d9345fe978fedf4f30ce7d4ab171d",
+        "watch": {
+          "specs": "3fa8f892eaf47615c9fc446b0e237ce82e65d817",
+          "LICENSE": "7d4605f1256bc903244a12288e2bb0fd72ccf01a"
+        },
+        "release": null
+      }
+    },
+    "mcp": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "b01915d4bbce59b39f65a36a89282f40e72921a4",
+        "watch": {
+          "schema": "606a98b2bb9c03c0d248546bf35e955381d65b10",
+          "docs/specification": "0184462537e3ca5e16db1ed0ddf0381302f7f254",
+          "LICENSE": "4a93985763241755401a10678395303de4e720ba"
+        },
+        "release": "2026-07-28"
+      }
+    },
+    "plugin-catalogue": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+        "watch": {
+          "README.md": "e901b40b9d643a5f878157158759fa0a6d3e2909",
+          "plugins/google-drive": "14ec4043bb90d3ea4effe27dcf215effb87cd8d4"
+        },
+        "release": null,
+        "plugin": "0.1.15",
+        "licence": "MIT"
+      }
+    },
+    "plugin-eval": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+        "watch": {
+          "plugins/plugin-eval": "32a63821b26939612c51ce710d05c190afdd7f05"
+        },
+        "release": null,
+        "plugin": "0.1.2",
+        "licence": "MIT"
+      }
+    },
+    "agents-sdk": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+        "watch": {
+          "src/agents": "00001328e0f10ec415dffe1fe0e8143457b375cd",
+          "docs/human_in_the_loop.md": "918e789f9f4f1ec7837628c873bbbc1c912ba3a2",
+          "LICENSE": "e5ad2c5aa30343f143a5c418004ca1a8d2cfaff4"
+        },
+        "release": "v0.30.0"
+      }
+    },
+    "sketchup": {
+      "verified": "2027-01-01",
+      "value": {
+        "tags": "2026-11-10",
+        "scenes": "2026-10-29"
+      }
+    },
+    "physical-engineering": {
+      "verified": "2027-01-01",
+      "value": {
+        "commit": "a90599f63c069bc34bc3898c8c6ac907962a6961",
+        "watch": {
+          "plugins/physical-engineering": "e9f941a00eeefa458b4cde1691bf3ad48aef4ae9",
+          "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+        },
+        "release": null,
+        "plugin": "0.5.0-preview.3",
+        "licence": "Apache-2.0"
+      }
+    }
+  },
+  "changes": []
+}
