@@ -1,0 +1,75 @@
+name: Daily standards check
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+      timezone: Australia/Melbourne
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'catalogue.json'
+      - 'monitor.mjs'
+      - 'monitor.test.mjs'
+      - '.github/workflows/daily.yml'
+
+permissions: {}
+concurrency:
+  group: daily-public-standards
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository_id == '1520161733' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+      report: ${{ steps.scan.outputs.report }}
+      result: ${{ steps.scan.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test monitor.test.mjs
+      - name: Compare public references
+        id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rc=0
+          node monitor.mjs || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          cat STATUS.md >> "$GITHUB_STEP_SUMMARY"
+          echo "state=$(base64 -w0 state.json)" >> "$GITHUB_OUTPUT"
+          echo "report=$(base64 -w0 STATUS.md)" >> "$GITHUB_OUTPUT"
+          echo "result=$rc" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Publish the daily report and observation history
+        env:
+          STATE: ${{ needs.check.outputs.state }}
+          REPORT: ${{ needs.check.outputs.report }}
+        run: |
+          test -n "$STATE" && test -n "$REPORT" || exit 1
+          printf '%s' "$STATE" | base64 -d > state.json
+          printf '%s' "$REPORT" | base64 -d > STATUS.md
+          git add -- state.json STATUS.md
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Check public standards for $(TZ=Australia/Melbourne date +%F)"
+            git push origin HEAD:main
+          fi
+      - name: Flag incomplete checks after saving available results
+        if: needs.check.outputs.result != '0'
+        run: |
+          echo "::error::A source could not be verified. See the daily report."
+          exit 1

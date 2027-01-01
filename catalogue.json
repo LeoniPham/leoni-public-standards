@@ -1,0 +1,159 @@
+[
+  {
+    "id": "agents-md",
+    "priority": "P1",
+    "title": "AGENTS.md",
+    "kind": "instruction format",
+    "links": [
+      "https://agents.md/"
+    ],
+    "example": "Locate repository instructions and separate project-specific constraints.",
+    "reference": "d001185d792eb6402a58e4cbef1c228b309ec25d",
+    "licenceNote": "MIT",
+    "repo": "agentsmd/agents.md",
+    "watch": [
+      "README.md",
+      "pages",
+      "components",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "agent-skills",
+    "priority": "P1",
+    "title": "Agent Skills",
+    "kind": "skill format",
+    "links": [
+      "https://agentskills.io/specification"
+    ],
+    "example": "Check a skill package for required fields and broken resource links.",
+    "reference": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "licenceNote": "Documentation CC BY 4.0, code Apache-2.0",
+    "repo": "agentskills/agentskills",
+    "watch": [
+      "docs/specification.mdx",
+      "skills-ref",
+      "docs/LICENSE",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "json-schema",
+    "priority": "P1",
+    "title": "JSON Schema",
+    "kind": "validation specification",
+    "links": [
+      "https://json-schema.org/specification"
+    ],
+    "example": "Validate required fields in a project record and flag missing values.",
+    "reference": "2020-12",
+    "licenceNote": "See licence for the specific document",
+    "repo": "json-schema-org/json-schema-spec",
+    "watch": [
+      "specs",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "mcp",
+    "priority": "P1",
+    "title": "Model Context Protocol",
+    "kind": "protocol",
+    "links": [
+      "https://modelcontextprotocol.io/specification/2026-07-28"
+    ],
+    "example": "Verify protocol version compatibility before connecting tools.",
+    "reference": "2026-07-28",
+    "licenceNote": "Mixed terms. Check the specification and documentation separately.",
+    "repo": "modelcontextprotocol/modelcontextprotocol",
+    "watch": [
+      "schema",
+      "docs/specification",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "plugin-catalogue",
+    "priority": "P1",
+    "title": "OpenAI Plugins and Google Drive",
+    "kind": "reference implementation",
+    "links": [
+      "https://github.com/openai/plugins"
+    ],
+    "example": "Check how a package declares skills and required app connections.",
+    "reference": "0.1.15",
+    "licenceNote": "Google Drive manifest MIT, verify each plugin separately",
+    "repo": "openai/plugins",
+    "watch": [
+      "README.md",
+      "plugins/google-drive"
+    ],
+    "manifest": "plugins/google-drive/.codex-plugin/plugin.json"
+  },
+  {
+    "id": "plugin-eval",
+    "priority": "P1",
+    "title": "Plugin Eval",
+    "kind": "evaluation tool",
+    "links": [
+      "https://github.com/openai/plugins/tree/main/plugins/plugin-eval"
+    ],
+    "example": "Inspect a sample skill before and after removing duplicate instructions.",
+    "reference": "0.1.2",
+    "licenceNote": "Manifest MIT",
+    "repo": "openai/plugins",
+    "watch": [
+      "plugins/plugin-eval"
+    ],
+    "manifest": "plugins/plugin-eval/.codex-plugin/plugin.json"
+  },
+  {
+    "id": "agents-sdk",
+    "priority": "P2",
+    "title": "Agents SDK for Python",
+    "kind": "reference implementation",
+    "links": [
+      "https://openai.github.io/openai-agents-python/human_in_the_loop/"
+    ],
+    "example": "Check that a paused task retains the correct approval when resumed.",
+    "reference": "v0.30.0",
+    "licenceNote": "MIT",
+    "repo": "openai/openai-agents-python",
+    "watch": [
+      "src/agents",
+      "docs/human_in_the_loop.md",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "sketchup",
+    "priority": "P2",
+    "title": "SketchUp tags and scenes",
+    "kind": "vendor guidance",
+    "links": [
+      "https://help.sketchup.com/en/sketchup/controlling-visibility-tags",
+      "https://help.sketchup.com/en/sketchup/creating-scenes"
+    ],
+    "example": "Check that saved scene visibility persists after reopening a sample model.",
+    "reference": "2026-11-10 / 2026-10-29",
+    "licenceNote": "Vendor pages, links only"
+  },
+  {
+    "id": "physical-engineering",
+    "priority": "P2",
+    "title": "Physical Engineering",
+    "kind": "preview",
+    "links": [
+      "https://github.com/openai/community-plugins/tree/main/plugins/physical-engineering"
+    ],
+    "example": "Identify the checks affected by a change to a sample assembly.",
+    "reference": "0.5.0-preview.3",
+    "licenceNote": "Apache-2.0 with third-party notices",
+    "repo": "openai/community-plugins",
+    "watch": [
+      "plugins/physical-engineering",
+      "LICENSE"
+    ],
+    "manifest": "plugins/physical-engineering/.codex-plugin/plugin.json"
+  }
+]
