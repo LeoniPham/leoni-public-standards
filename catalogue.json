@@ -210,6 +210,154 @@
     "licenceNote": "Vendor documentation. Link and revision metadata only."
   },
   {
+    "id": "humanoit",
+    "priority": "P1",
+    "title": "Humanoit",
+    "kind": "3D character editor",
+    "links": [
+      "https://github.com/azakhary/humanoit"
+    ],
+    "example": "Reopen a sample character and compare its controls, rig and exported pose after an editor update.",
+    "reference": "1.7.0",
+    "licenceNote": "MIT for original editor code. See LICENSES.md for separate model, asset and dependency terms.",
+    "repo": "azakhary/humanoit",
+    "watch": [
+      "src",
+      "companion",
+      "mcp",
+      "skills",
+      "package.json",
+      "package-lock.json",
+      "LICENSE",
+      "LICENSES.md",
+      "public/licenses"
+    ],
+    "manifest": "package.json"
+  },
+  {
+    "id": "mediapipe",
+    "priority": "P1",
+    "title": "MediaPipe",
+    "kind": "pose and face tracking",
+    "links": [
+      "https://github.com/google-ai-edge/mediapipe"
+    ],
+    "example": "Compare landmark order, visibility and timestamps against a fixed synthetic sequence.",
+    "reference": "v1.5.0",
+    "licenceNote": "Apache-2.0 for the repository code. Check model and dataset terms separately.",
+    "repo": "google-ai-edge/mediapipe",
+    "watch": [
+      "mediapipe/tasks/cc/vision/pose_landmarker",
+      "mediapipe/tasks/cc/vision/face_landmarker",
+      "mediapipe/tasks/python/vision/pose_landmarker.py",
+      "mediapipe/tasks/python/vision/face_landmarker.py",
+      "mediapipe/tasks/web/vision/pose_landmarker",
+      "mediapipe/tasks/web/vision/face_landmarker",
+      "mediapipe/tasks/python/core",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "opencv",
+    "priority": "P1",
+    "title": "OpenCV",
+    "kind": "computer vision and video input",
+    "links": [
+      "https://github.com/opencv/opencv"
+    ],
+    "example": "Decode a known clip and check frame order, colour channels and timing through the Python interface.",
+    "reference": "5.1.0",
+    "licenceNote": "Apache-2.0 for current core code. Check bundled third-party components and codecs separately.",
+    "repo": "opencv/opencv",
+    "watch": [
+      "modules/core/include/opencv2/core/version.hpp",
+      "modules/videoio",
+      "modules/video",
+      "modules/imgproc",
+      "modules/imgcodecs",
+      "modules/calib",
+      "modules/python",
+      "LICENSE",
+      "COPYRIGHT"
+    ]
+  },
+  {
+    "id": "muskemo",
+    "priority": "P1",
+    "title": "MuSkeMo",
+    "kind": "musculoskeletal modelling in Blender",
+    "links": [
+      "https://github.com/PashavanBijlert/MuSkeMo"
+    ],
+    "example": "Reopen a sample rig and compare segment axes, joint positions and muscle paths after a Blender or add-on update.",
+    "reference": "0.9.86",
+    "licenceNote": "No top-level licence file identified at the first check. Confirm reuse terms with the publisher.",
+    "repo": "PashavanBijlert/MuSkeMo",
+    "watch": [
+      "__init__.py",
+      "scripts",
+      "MuSkeMo manual",
+      "MuSkeMo utilities",
+      "README.md",
+      "citation.cff"
+    ]
+  },
+  {
+    "id": "anny",
+    "priority": "P1",
+    "title": "Anny",
+    "kind": "parametric human body model",
+    "links": [
+      "https://github.com/naver/anny"
+    ],
+    "example": "Regenerate a test body from fixed parameters and compare dimensions, joint locations and mesh topology.",
+    "reference": "v0.6.2",
+    "licenceNote": "Apache-2.0 for code. Review the chosen topology and data separately, especially optional SMPL-X assets.",
+    "repo": "naver/anny",
+    "watch": [
+      "src/anny",
+      "pyproject.toml",
+      "CHANGELOG.md",
+      "README.md",
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "mpfb2",
+    "priority": "P1",
+    "title": "MPFB2",
+    "kind": "human character generator for Blender",
+    "links": [
+      "https://github.com/makehumancommunity/mpfb2"
+    ],
+    "example": "Rebuild a sample base mesh in Blender and verify shape targets, bone weights and export scale.",
+    "reference": "v2.0.18",
+    "licenceNote": "GPL-3.0-or-later for code. See LICENSE.ASSETS.md for the scope of CC0 assets.",
+    "repo": "makehumancommunity/mpfb2",
+    "watch": [
+      "src/mpfb",
+      "docs",
+      "README.md",
+      "LICENSE.md",
+      "LICENSE.CODE.md",
+      "LICENSE.ASSETS.md"
+    ]
+  },
+  {
+    "id": "smpl-x",
+    "priority": "P1",
+    "title": "SMPL-X",
+    "kind": "body model and publisher guidance",
+    "links": [
+      "https://smpl-x.is.tue.mpg.de/",
+      "https://smpl-x.is.tue.mpg.de/modellicense.html",
+      "https://smpl-x.is.tue.mpg.de/bodylicense.html"
+    ],
+    "example": "Check model and add-on compatibility, then review the separate terms for model files and exported bodies.",
+    "reference": "Project and licence pages, 2027-01-01",
+    "licenceNote": "The publisher distinguishes the model and software licence from the body licence. Check the applicable terms and commercial permissions before use."
+  },
+  {
     "id": "agents-sdk",
     "priority": "P2",
     "title": "Agents SDK for Python",

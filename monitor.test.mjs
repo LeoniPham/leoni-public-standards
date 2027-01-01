@@ -145,3 +145,80 @@ test('publisher fingerprints ignore navigation, flag edits and retain good data 
   assert.deepEqual(partial.checks.map(c => c.status), ['Unavailable', 'Unavailable']);
   assert.doesNotMatch(report(pages, partial), /undefined/);
 });
+
+const modelling = ['humanoit', 'mediapipe', 'opencv', 'muskemo', 'anny', 'mpfb2'].map(item);
+
+function modelSource({ rev = commit, version = '1.0.0', wrongBlob = false, licence = false } = {}) {
+  return async url => {
+    const s = modelling.find(entry => url.startsWith('https://api.github.com/repos/' + entry.repo));
+    if (!s) throw Error('Unexpected source');
+    if (url.endsWith(s.repo)) return { full_name: s.repo, private: false, default_branch: 'main' };
+    if (url.endsWith('/branches/main')) return { commit: { sha: rev } };
+    if (url.endsWith('/git/trees/' + rev + '?recursive=1')) {
+      const tree = s.watch.map(path => ({ path, sha: rev }));
+      if (s.id === 'muskemo' && licence) tree.push({ path: 'LICENSE.md', sha: rev });
+      return { tree, truncated: false };
+    }
+    if (url.endsWith('/releases/latest')) return null;
+    const path = s.id === 'anny' ? 'CHANGELOG.md' : 'package.json';
+    if (!url.endsWith('/contents/' + path + '?ref=' + rev)) throw Error('Expected pinned metadata');
+    const text = s.id === 'anny' ? '## Unreleased\n## v' + version + ' - 2026-10-01' :
+      JSON.stringify({ version, license: 'MIT' });
+    return { sha: wrongBlob ? next : rev, encoding: 'base64', content: Buffer.from(text).toString('base64') };
+  };
+}
+
+test('all seven P1 sources are present and the six repositories detect changes without releases', async () => {
+  for (const s of [...modelling, item('smpl-x')]) assert.equal(s.priority, 'P1');
+  const first = await scan(modelling, {}, modelSource(), date);
+  assert.ok(first.checks.every(c => c.status === 'Baseline'));
+  const repeat = await scan(modelling, first, modelSource(), date);
+  assert.ok(repeat.checks.every(c => c.status === 'Unchanged'));
+  const after = await scan(modelling, first, modelSource({ rev: next, version: '2.0.1' }), date);
+  assert.ok(after.checks.every(c => c.status === 'Changed'));
+  assert.match(report(modelling, after), /Package 2\.0\.1/);
+  assert.match(report(modelling, after), /Changelog v2\.0\.1/);
+  assert.doesNotMatch(report(modelling, after), /Plugin 2|undefined/);
+});
+
+test('unmatched package and changelog revisions preserve both previous records', async () => {
+  const sources = [item('humanoit'), item('anny')];
+  const first = await scan(sources, {}, modelSource(), date);
+  const bad = await scan(sources, first, modelSource({ wrongBlob: true }), '2027-01-02');
+  assert.deepEqual(bad.checks.map(c => c.status), ['Unavailable', 'Unavailable']);
+  assert.deepEqual(bad.records, first.records);
+});
+
+test('a new MuSkeMo licence file triggers review and manual paths cannot escape the repository', async () => {
+  const s = item('muskemo');
+  assert.throws(() => validate([{ ...s, watch: ['manual /../invalid'] }]));
+  const first = await scan([s], {}, modelSource(), date);
+  const after = await scan([s], first, modelSource({ licence: true }), date);
+  assert.deepEqual(after.changes[0].differences, ['LICENSE.md']);
+});
+
+test('SMPL-X tracks all three public pages separately and retains the last complete reading', async () => {
+  const s = item('smpl-x');
+  assert.throws(() => validate([{ ...s, links: [...s.links].reverse() }]));
+  assert.throws(() => validate([{ ...s, links: [...s.links.slice(0, 2), s.links[0] + 'download'] }]));
+  const markers = ['Expressive Body Capture', 'Software Copyright License', 'SMPL-X Body Creative Commons'];
+  const pages = (edit = -1, unavailable = -1) => url => {
+    const i = s.links.indexOf(url);
+    if (i < 0 || i === unavailable) return '<html>Please sign in</html>';
+    return '<h1>SMPL-X ' + markers[i] + '</h1><p>' + 'Example document. '.repeat(25) +
+      (edit === i ? 'revised' : 'original') + '</p><script>ignore()</script>';
+  };
+  const first = await scan([s], {}, pages(), date);
+  assert.equal(first.checks[0].status, 'Baseline');
+  assert.equal(Object.keys(first.records[s.id].value.pages).length, 3);
+  const repeat = await scan([s], first, pages(), date);
+  assert.equal(repeat.checks[0].status, 'Unchanged');
+  for (const [i, label] of ['Project', 'Model licence', 'Body licence'].entries()) {
+    const after = await scan([s], first, pages(i), date);
+    assert.deepEqual(after.changes[0].differences, [label + ' changed']);
+    const partial = await scan([s], first, pages(0, i), '2027-01-02');
+    assert.equal(partial.checks[0].status, 'Unavailable');
+    assert.deepEqual(partial.records, first.records);
+    assert.doesNotMatch(JSON.stringify(after) + report([s], after), /Example document|undefined/);
+  }
+});

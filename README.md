@@ -4,7 +4,7 @@
 
 [Latest report](STATUS.md) · [Machine-readable catalogue](catalogue.json) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-This catalogue follows 17 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
+This catalogue follows 24 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
 
 ## P1 · Common standards and tools
 
@@ -28,6 +28,20 @@ This catalogue follows 17 public references for people who build and test AI-ass
 | [SketchUp GLB export](https://help.sketchup.com/en/sketchup/working-gltf-files) | Does a SketchUp export open in Blender with the expected units, orientation, geometry and textures? |
 | [Google Antigravity MCP](https://antigravity.google/docs/mcp/) | Does a sample connection expose only the intended tools? |
 | [Meshy API deprecations](https://docs.meshy.ai/en/api/deprecations) | Which models or parameters need a replacement test before their retirement date? |
+
+## P1 · Human modelling, computer vision and biomechanics
+
+| Source | What to check |
+| --- | --- |
+| [Humanoit](https://github.com/azakhary/humanoit) | Can the editor reopen a sample character and preserve its controls, rig and exported pose? |
+| [MediaPipe](https://github.com/google-ai-edge/mediapipe) | Do landmark order, visibility and timestamps remain consistent on a synthetic sequence? |
+| [OpenCV](https://github.com/opencv/opencv) | Does a known test clip retain frame order, colour and timing when read through Python? |
+| [MuSkeMo](https://github.com/PashavanBijlert/MuSkeMo) | Do segment axes, joint positions and muscle paths survive a Blender or add-on update? |
+| [Anny](https://github.com/naver/anny) | Do fixed parameters reproduce the same dimensions, joint locations and mesh topology? |
+| [MPFB2](https://github.com/makehumancommunity/mpfb2) | Does rebuilding a base mesh preserve its shape targets, bone weights and export scale? |
+| [SMPL-X](https://smpl-x.is.tue.mpg.de/) | Which integration or licence changes affect the model, software or exported bodies? |
+
+A public link gives reviewers a place to check the terms for each component. Confirm rights to code, model data and exported assets separately before reuse.
 
 ## P2 · Specialist references
 
@@ -56,6 +70,8 @@ The [catalogue](catalogue.json) records the reference selected for review, the p
 ### What triggers a review
 
 - **GitHub sources** use the listed paths, package metadata and release tags where applicable. For glTF, the monitor follows the specification, Khronos extensions, README and licence files. The GitHub release feed still lists a legacy draft. The report labels the reference specification separately from the observed commit.
+- **Humanoit and Anny** also track the editor package version and the newest numbered changelog entry respectively. These values describe the source snapshot. A GitHub release, when available, is shown separately.
+- **SMPL-X** compares the public [project page](https://smpl-x.is.tue.mpg.de/), [model licence](https://smpl-x.is.tue.mpg.de/modellicense.html) and [body licence](https://smpl-x.is.tue.mpg.de/bodylicense.html) separately. The report identifies the page that changed. If any page is unavailable, the check keeps the last complete set. The monitor never signs in or downloads model files.
 - **SketchUp Desktop** compares the complete set of published versions, including patches to older series. The table displays the highest version listed.
 - **SketchUp and LayOut help** use the publisher's revision dates for tags, scenes, dimensions and GLB export. Edits that leave the date unchanged may go undetected.
 - **Google Antigravity and Meshy** use a SHA-256 fingerprint of the [MCP guide in Markdown](https://antigravity.google/docs/mcp.md) and the visible deprecation notice text respectively. The report shows the first 12 characters for comparison. A changed fingerprint prompts a review of the linked page. The observation log contains no copies of the articles.

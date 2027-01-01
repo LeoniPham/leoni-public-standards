@@ -26,6 +26,11 @@ const publishers = new Map([
   ['meshy-api', [
     'https://docs.meshy.ai/en/api/deprecations'
   ]],
+  ['smpl-x', [
+    'https://smpl-x.is.tue.mpg.de/',
+    'https://smpl-x.is.tue.mpg.de/modellicense.html',
+    'https://smpl-x.is.tue.mpg.de/bodylicense.html'
+  ]],
   ['sketchup', [
     'https://help.sketchup.com/en/sketchup/controlling-visibility-tags',
     'https://help.sketchup.com/en/sketchup/creating-scenes'
@@ -51,7 +56,7 @@ export function validate(sources) {
     } else {
       requireValue(/^[\w-]+\/[\w.-]+$/.test(s.repo) && !s.repo.includes('..'), 'Invalid public repository');
       const paths = s.manifest ? [...s.watch, s.manifest] : s.watch;
-      requireValue(paths.length && paths.every(p => /^[\w./-]+$/.test(p) && !p.includes('..') && !p.startsWith('/')), 'Invalid path');
+      requireValue(paths.length && paths.every(p => /^[\w./-]+(?: [\w./-]+)*$/.test(p) && !p.includes('..') && !p.startsWith('/')), 'Invalid path');
     }
   }
 }
@@ -116,6 +121,25 @@ function documentDigest(id, body) {
   return createHash('sha256').update(text).digest('hex');
 }
 
+// Only compare text on the three public pages. The official site also has
+// separate, gated downloads. No model, customer data or account is needed.
+const smplPages = [
+  ['project', 'Project', /Expressive Body Capture/i],
+  ['model', 'Model licence', /licen[cs]e grant|software copyright licen[cs]e/i],
+  ['body', 'Body licence', /SMPL-X Body (?:Creative Commons|is licensed)/i]
+];
+
+async function smplRevisions(urls, request) {
+  const pages = {};
+  for (const [index, [key, label, marker]] of smplPages.entries()) {
+    const text = visibleText(await request(urls[index]));
+    requireValue(text.length > 300 && /SMPL-X/i.test(text) && marker.test(text),
+      'Check SMPL-X ' + label);
+    pages[key] = createHash('sha256').update(text).digest('hex');
+  }
+  return { pages };
+}
+
 export function pageDate(html) {
   // Use the publisher's revision date. Navigation and cookie-banner changes are irrelevant.
   const text = visibleText(html);
@@ -144,7 +168,15 @@ async function publicTree(repo, request) {
   return { commit, paths: new Map(data.tree.map(p => [p.path, p.sha])), release: release?.tag_name ?? null };
 }
 
+async function snapshotText(repo, commit, paths, path, request) {
+  const blob = await request(api + repo + '/contents/' + path + '?ref=' + commit);
+  requireValue(sha.test(blob.sha) && blob.sha === paths.get(path) && blob.encoding === 'base64',
+    'Check metadata revision for ' + path);
+  return Buffer.from(blob.content, 'base64').toString('utf8');
+}
+
 async function observe(s, request, trees) {
+  if (s.id === 'smpl-x') return smplRevisions(s.links, request);
   if (s.id === 'sketchup') {
     const tags = pageDate(await request(s.links[0]));
     const scenes = pageDate(await request(s.links[1]));
@@ -170,13 +202,27 @@ async function observe(s, request, trees) {
   }
   const result = { commit, watch, release };
   if (s.manifest) {
-    const blob = await request(api + s.repo + '/contents/' + s.manifest + '?ref=' + commit);
-    requireValue(blob.sha === paths.get(s.manifest) && blob.encoding === 'base64', 'Manifest revision mismatch');
-    const meta = JSON.parse(Buffer.from(blob.content, 'base64').toString('utf8'));
-    requireValue(typeof meta.version === 'string' && safeVersion.test(meta.version), 'Check plugin version');
-    requireValue(typeof meta.license === 'string' && safeVersion.test(meta.license), 'Check plugin licence');
-    result.plugin = meta.version;
+    const meta = JSON.parse(await snapshotText(s.repo, commit, paths, s.manifest, request));
+    const kind = s.manifest === 'package.json' ? 'package' : 'plugin';
+    requireValue(typeof meta.version === 'string' && safeVersion.test(meta.version), 'Check ' + kind + ' version');
+    requireValue(typeof meta.license === 'string' && safeVersion.test(meta.license), 'Check ' + kind + ' licence');
+    result[kind] = meta.version;
     result.licence = meta.license;
+  }
+  if (s.id === 'anny') {
+    const notes = await snapshotText(s.repo, commit, paths, 'CHANGELOG.md', request);
+    const heading = notes.match(/^##[ \t]+\[?(v?\d+\.\d+\.\d+)\]?(?=\s|$)/m);
+    requireValue(heading && safeVersion.test(heading[1]), 'Check Anny changelog');
+    result.changelog = heading[1];
+  }
+  if (s.id === 'muskemo') {
+    // A new top-level licence notice should trigger a review even if the code is unchanged.
+    for (const [path, hash] of paths) {
+      if (/^licen[cs]e(?:\.[a-z0-9]+)?$/i.test(path)) {
+        requireValue(sha.test(hash), 'Check MuSkeMo licence');
+        watch[path] = hash;
+      }
+    }
   }
   return result;
 }
@@ -184,8 +230,13 @@ async function observe(s, request, trees) {
 export function difference(old, fresh) {
   if (!old) return [];
   const changes = [];
-  for (const key of ['release', 'plugin', 'licence', 'tags', 'scenes', 'updated']) {
+  for (const key of ['release', 'plugin', 'package', 'changelog', 'licence', 'tags', 'scenes', 'updated']) {
     if (old[key] !== fresh[key]) changes.push(key + ' ' + (old[key] ?? 'none') + ' → ' + (fresh[key] ?? 'none'));
+  }
+  if (fresh.pages) {
+    for (const [key, label] of smplPages) {
+      if (old.pages?.[key] !== fresh.pages[key]) changes.push(label + ' changed');
+    }
   }
   if (old.digest !== fresh.digest) changes.push('Document content changed');
   if (fresh.versions && old.versions) {
@@ -250,7 +301,18 @@ export function report(sources, result) {
     let observed = 'Pending';
     if (v?.commit) {
       const link = '[' + v.commit.slice(0, 8) + '](https://github.com/' + s.repo + '/tree/' + v.commit + ')';
-      observed = [s.id === 'gltf' && 'Reference ' + s.reference, v.plugin && 'Plugin ' + v.plugin, v.release && 'Release ' + v.release, link].filter(Boolean).join(' · ');
+      observed = [
+        s.id === 'gltf' && 'Reference ' + s.reference,
+        v.plugin && 'Plugin ' + v.plugin,
+        v.package && 'Package ' + v.package,
+        v.changelog && 'Changelog ' + v.changelog,
+        v.release && 'Release ' + v.release,
+        link
+      ].filter(Boolean).join(' · ');
+    } else if (v?.pages) {
+      observed = smplPages.map(([key, label], index) =>
+        '[' + label + '](' + s.links[index] + ') ' + v.pages[key].slice(0, 12)
+      ).join(' · ');
     } else if (v?.versions) {
       observed = 'Desktop ' + v.versions[0] + ' · ' + v.versions.length + ' versions listed';
     } else if (v?.updated) {
