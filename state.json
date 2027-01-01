@@ -3,39 +3,39 @@
   "checks": [
     {
       "id": "agents-md",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "agent-skills",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "json-schema",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "mcp",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "plugin-catalogue",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "plugin-eval",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "agents-sdk",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "sketchup",
-      "status": "Baseline"
+      "status": "Unchanged"
     },
     {
       "id": "physical-engineering",
-      "status": "Baseline"
+      "status": "Unchanged"
     }
   ],
   "records": {
