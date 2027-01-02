@@ -21,7 +21,7 @@
   {
     "id": "S02",
     "title": "AI and automation",
-    "scope": "Agent instructions, skills, tools, evaluation, orchestration and repeatable workflows.",
+    "scope": "Agent instructions, skills, plugins, workflows, model expansion, training, tuning and evaluation.",
     "topics": {
       "Instructions": [
         "agents-md",
@@ -37,6 +37,18 @@
       ],
       "Workflows": [
         "github-actions-workflows"
+      ],
+      "Model expansion": [
+        "llm-grow",
+        "qube",
+        "ligo"
+      ],
+      "Training and tuning": [
+        "llamafactory",
+        "optuna"
+      ],
+      "Model evaluation": [
+        "lm-evaluation-harness"
       ]
     }
   },

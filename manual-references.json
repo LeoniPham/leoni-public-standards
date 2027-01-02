@@ -246,6 +246,84 @@
     "evidence": "Publisher page"
   },
   {
+    "id": "llm-grow",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "LLM-Grow",
+    "kind": "Checkpoint expansion and knowledge distillation",
+    "links": [
+      "https://github.com/jianzhnie/llm-grow"
+    ],
+    "example": "After increasing model depth or width, how do predictions compare with the original checkpoint before and after distillation?",
+    "reference": "8d31535d0fd96466a488d6b5cbef5de1c65e2a9f",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "qube",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "QuBE",
+    "kind": "Quantized-base Block Expansion",
+    "links": [
+      "https://github.com/AhoosAI/qube"
+    ],
+    "example": "After training new blocks on a frozen, quantised base, how do scores change on both the new task and previously learned tasks?",
+    "reference": "e7aa3040dcd7ed9393319034e533872bab41dc1d",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "ligo",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "LiGO",
+    "kind": "Learned growth operators for transformers",
+    "links": [
+      "https://github.com/VITA-Group/LiGO"
+    ],
+    "example": "At the same compute budget, including the cost of learning the growth operator, how does the larger model compare with one trained from scratch?",
+    "reference": "68e657d61868919ecc2f494d71974190768a8dab",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "llamafactory",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "LlamaFactory",
+    "kind": "Language model training and fine-tuning",
+    "links": [
+      "https://github.com/hiyouga/LlamaFactory"
+    ],
+    "example": "Can a reviewer reproduce a fine-tuned model’s outputs from the recorded base revision, adapter, prompt template and inference settings?",
+    "reference": "193bad5132223572365b02d89ebe49af98fcde89",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "optuna",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "Optuna",
+    "kind": "Hyperparameter optimisation",
+    "links": [
+      "https://github.com/optuna/optuna"
+    ],
+    "example": "With a fixed trial budget, does the configuration selected on validation data beat the baseline on a separate test set?",
+    "reference": "9fa7c90e431008144a828c90b4e09c5a347df06e",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "lm-evaluation-harness",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "LM Evaluation Harness",
+    "kind": "Language model benchmarking",
+    "links": [
+      "https://github.com/EleutherAI/lm-evaluation-harness"
+    ],
+    "example": "Do the baseline and candidate use the same task versions, prompts, few-shot examples and scoring rules?",
+    "reference": "65a25f43a712bceced763bcb2a1e31e16936253f",
+    "evidence": "Publisher page"
+  },
+  {
     "id": "victoria-planning-report",
     "priority": "P3",
     "group": "Professional disciplines",

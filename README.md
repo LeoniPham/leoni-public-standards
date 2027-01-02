@@ -4,7 +4,7 @@
 
 [Latest report](STATUS.md) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-Find **55 public references** by the work you need to do. Each source appears in one of nine sections with a link to its publisher and a practical check.
+Find **61 public references** by the work you need to do. Each source appears in one of nine sections with a link to its publisher and a practical check.
 
 [Sections](#sections) · [Daily monitoring](#daily-monitoring) · [Manual review](#manual-review) · [Adding a reference](#adding-a-reference) · [Section data](sections.json)
 
@@ -13,7 +13,7 @@ Find **55 public references** by the work you need to do. Each source appears in
 | Section | What belongs here | Daily | Manual | Total |
 | --- | --- | ---: | ---: | ---: |
 | [S01 Management and records](#s01-management-and-records) | Business operations, project governance, information quality, filing, recovery and review history. | 1 | 5 | **6** |
-| [S02 AI and automation](#s02-ai-and-automation) | Agent instructions, skills, tools, evaluation, orchestration and repeatable workflows. | 5 | 2 | **7** |
+| [S02 AI and automation](#s02-ai-and-automation) | Agent instructions, skills, plugins, workflows, model expansion, training, tuning and evaluation. | 5 | 8 | **13** |
 | [S03 Software and security](#s03-software-and-security) | Software interfaces, integrations, web services, permissions, privacy and access control. | 3 | 3 | **6** |
 | [S04 Planning and compliance](#s04-planning-and-compliance) | Land use, property rights, permits, regulations, public health and safety obligations. | 0 | 4 | **4** |
 | [S05 Survey and spatial data](#s05-survey-and-spatial-data) | Site capture, measurements, coordinate systems, mapping and spatial analysis. | 0 | 5 | **5** |
@@ -21,7 +21,7 @@ Find **55 public references** by the work you need to do. Each source appears in
 | [S07 Visualisation and media](#s07-visualisation-and-media) | 3D exchange, materials, rendering, photography, video, sound and presentations. | 4 | 1 | **5** |
 | [S08 Science and simulation](#s08-science-and-simulation) | Computer vision, human modelling, motion, biomechanics, experiments and predictive models. | 8 | 1 | **9** |
 | [S09 Engineering and production](#s09-engineering-and-production) | Infrastructure, physical systems, construction, fabrication, procurement and cost estimates. | 1 | 5 | **6** |
-| **All sections** | | **25** | **30** | **55** |
+| **All sections** | | **25** | **36** | **61** |
 
 **How to read an entry.** P1, P2 and P3 give the review priority within each list. Daily means the monitor checks for upstream changes. Manual means a reader checks the publisher when the use, version, jurisdiction or terms change. **Every change requires review before adoption.**
 
@@ -51,6 +51,12 @@ The four entries marked **†** were identified from publisher search extracts o
 | <a name="ref-agents-sdk"></a>[Agents SDK for Python](https://github.com/openai/openai-agents-python) · [Approval guide](https://openai.github.io/openai-agents-python/human_in_the_loop/) | Coordination | P2 · Daily | When a paused task resumes, does its pending approval still belong to the correct agent? |
 | <a name="ref-antigravity-swarm"></a>[Google Antigravity · Swarm (preview)](https://antigravity.google/docs/swarm/) | Coordination | P2 · Manual | Can the coordinator identify each worker’s assignment, result and unresolved work before combining the results? |
 | <a name="ref-github-actions-workflows"></a>[GitHub Actions · Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | Workflows | P2 · Manual | Which events and paths start a job, and does each job have only the permissions it needs? |
+| <a name="ref-llm-grow"></a>[LLM-Grow](https://github.com/jianzhnie/llm-grow) | Model expansion | P2 · Manual | After increasing model depth or width, how do predictions compare with the original checkpoint before and after distillation? |
+| <a name="ref-qube"></a>[QuBE](https://github.com/AhoosAI/qube) | Model expansion | P2 · Manual | After training new blocks on a frozen, quantised base, how do scores change on both the new task and previously learned tasks? |
+| <a name="ref-ligo"></a>[LiGO](https://github.com/VITA-Group/LiGO) | Model expansion | P2 · Manual | At the same compute budget, including the cost of learning the growth operator, how does the larger model compare with one trained from scratch? |
+| <a name="ref-llamafactory"></a>[LlamaFactory](https://github.com/hiyouga/LlamaFactory) | Training and tuning | P2 · Manual | Can a reviewer reproduce a fine-tuned model’s outputs from the recorded base revision, adapter, prompt template and inference settings? |
+| <a name="ref-optuna"></a>[Optuna](https://github.com/optuna/optuna) | Training and tuning | P2 · Manual | With a fixed trial budget, does the configuration selected on validation data beat the baseline on a separate test set? |
+| <a name="ref-lm-evaluation-harness"></a>[LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) | Model evaluation | P2 · Manual | Do the baseline and candidate use the same task versions, prompts, few-shot examples and scoring rules? |
 
 [Back to sections](#sections)
 
@@ -164,12 +170,12 @@ The [daily catalogue](catalogue.json) supplies 25 sources to the monitor. It has
 
 ## Manual review
 
-The [manual catalogue](manual-references.json) contains 30 sources outside the daily report. Each priority group links to the same entries shown by subject above.
+The [manual catalogue](manual-references.json) contains 36 sources outside the daily report. Each priority group links to the same entries shown by subject above.
 
 | Priority | Links to the entries |
 | --- | --- |
 | <a name="priority-1--essential"></a>P1 · Essential | [Drive file identity](#ref-drive-file-identity) · [File listing](#ref-drive-files-list) · [Revisions](#ref-drive-revisions) · [Recovery](#ref-drive-trash-restore) · [Templates](#ref-layout-templates) · [Scrapbooks](#ref-layout-scrapbooks) · [Model references](#ref-layout-model-references) · [Wix page permissions](#ref-wix-page-permissions) · [Velo](#ref-wix-velo-authorization) · [OWASP](#ref-owasp-authorization) |
-| <a name="priority-2--technical-and-operational"></a>P2 · Technical and operational | [Commit comments](#ref-github-commit-comments) · [GitHub Actions](#ref-github-actions-workflows) · [Swarm](#ref-antigravity-swarm) · [Blender files](#ref-blender-blend-compatibility) · [View scale](#ref-layout-perspective-scale) · [Scan-to-Design](#ref-sketchup-scan-to-design) · [CloudCompare](#ref-cloudcompare-align) · [QGIS](#ref-qgis-georeferencer) · [PostGIS](#ref-postgis-st-distance) · [Match Photo](#ref-sketchup-match-photo) |
+| <a name="priority-2--technical-and-operational"></a>P2 · Technical and operational | [Commit comments](#ref-github-commit-comments) · [GitHub Actions](#ref-github-actions-workflows) · [Swarm](#ref-antigravity-swarm) · [Blender files](#ref-blender-blend-compatibility) · [View scale](#ref-layout-perspective-scale) · [Scan-to-Design](#ref-sketchup-scan-to-design) · [CloudCompare](#ref-cloudcompare-align) · [QGIS](#ref-qgis-georeferencer) · [PostGIS](#ref-postgis-st-distance) · [Match Photo](#ref-sketchup-match-photo) · [LLM-Grow](#ref-llm-grow) · [QuBE](#ref-qube) · [LiGO](#ref-ligo) · [LlamaFactory](#ref-llamafactory) · [Optuna](#ref-optuna) · [LM Evaluation Harness](#ref-lm-evaluation-harness) |
 | <a name="priority-3--professional-disciplines"></a>P3 · Professional disciplines | [Planning report](#ref-victoria-planning-report) · [Small second homes](#ref-victoria-small-second-homes) · [Land titles](#ref-victoria-land-titles) · [Registered premises](#ref-victoria-registered-premises) · [Blum](#ref-blum-cabinet-configurator) · [Parts list](#ref-opencutlist-parts) · [Estimate](#ref-opencutlist-estimate) · [Road geometry](#ref-austroads-road-geometry) · [Drainage](#ref-austroads-road-drainage) · [SAM 3D Body](#ref-meta-sam-3d-body) |
 
 ## Adding a reference
