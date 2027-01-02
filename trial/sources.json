@@ -1,0 +1,190 @@
+[
+  {
+    "id": "drive-file-identity",
+    "title": "REST Resource: files &nbsp;|&nbsp; Google Drive &nbsp;|&nbsp; Google for Developers",
+    "heading": "REST Resource: files",
+    "url": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files",
+    "mode": "article",
+    "baseline": "2026-07-14"
+  },
+  {
+    "id": "drive-files-list",
+    "title": "Method: files.list &nbsp;|&nbsp; Google Drive &nbsp;|&nbsp; Google for Developers",
+    "heading": "Method: files.list",
+    "url": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list",
+    "mode": "article",
+    "baseline": "2026-07-07"
+  },
+  {
+    "id": "drive-revisions",
+    "title": "Manage file revisions &nbsp;|&nbsp; Google Drive &nbsp;|&nbsp; Google for Developers",
+    "heading": "Manage file revisions",
+    "url": "https://developers.google.com/workspace/drive/api/guides/manage-revisions",
+    "mode": "article",
+    "baseline": "2026-09-03"
+  },
+  {
+    "id": "drive-trash-restore",
+    "title": "Trash or delete files and folders &nbsp;|&nbsp; Google Drive &nbsp;|&nbsp; Google for Developers",
+    "heading": "Trash or delete files and folders",
+    "url": "https://developers.google.com/workspace/drive/api/guides/delete",
+    "mode": "article",
+    "baseline": "2026-09-03"
+  },
+  {
+    "id": "layout-templates",
+    "title": "Creating a Template in LayOut",
+    "heading": "Creating a Template in LayOut",
+    "url": "https://help.sketchup.com/en/layout/creating-template-layout",
+    "mode": "offline",
+    "baseline": "2026-09-29"
+  },
+  {
+    "id": "layout-scrapbooks",
+    "title": "Working with Scrapbooks of Reusable Entities",
+    "heading": "Working with Scrapbooks of Reusable Entities",
+    "url": "https://help.sketchup.com/en/layout/working-scrapbooks-reusable-entities",
+    "mode": "offline",
+    "baseline": "2026-09-29"
+  },
+  {
+    "id": "layout-model-references",
+    "title": "Managing Changes and Updates to SketchUp Files",
+    "heading": "Managing Changes to SketchUp Files",
+    "url": "https://help.sketchup.com/en/layout/managing-model-references",
+    "mode": "offline",
+    "baseline": "2026-12-04"
+  },
+  {
+    "id": "layout-perspective-scale",
+    "title": "Perspective and Scale",
+    "heading": "Perspective and Scale",
+    "url": "https://help.sketchup.com/en/layout/perspective-and-scale",
+    "mode": "offline",
+    "baseline": "2026-09-29"
+  },
+  {
+    "id": "sketchup-scan-to-design",
+    "title": "Scan-to-Design (SketchUp Labs)",
+    "heading": "Scan-to-Design (SketchUp Labs)",
+    "url": "https://help.sketchup.com/en/sketchup-ipad/scan-design-sketchup-labs",
+    "mode": "offline",
+    "baseline": "2026-09-29"
+  },
+  {
+    "id": "sketchup-match-photo",
+    "title": "Photo Matching",
+    "heading": "Photo Matching",
+    "url": "https://help.sketchup.com/en/sketchup/matching-photo-model-or-model-photo",
+    "mode": "offline",
+    "baseline": "2026-12-18"
+  },
+  {
+    "id": "opencutlist-parts",
+    "title": "Parts List | OpenCutList",
+    "heading": "Parts List",
+    "url": "https://docs.opencutlist.org/features/parts/parts-list",
+    "mode": "article",
+    "baseline": "2024-09-24"
+  },
+  {
+    "id": "opencutlist-estimate",
+    "title": "Estimate | OpenCutList",
+    "heading": "Estimate",
+    "url": "https://docs.opencutlist.org/features/parts/report",
+    "mode": "article",
+    "baseline": "2024-10-01"
+  },
+  {
+    "id": "llm-grow",
+    "mode": "repository",
+    "repo": "jianzhnie/llm-grow",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "pyproject.toml",
+      "src",
+      "docs"
+    ],
+    "baseline": "8d31535d0fd96466a488d6b5cbef5de1c65e2a9f"
+  },
+  {
+    "id": "qube",
+    "mode": "repository",
+    "repo": "AhoosAI/qube",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "LICENSE",
+      "pyproject.toml",
+      "examples"
+    ],
+    "baseline": "e7aa3040dcd7ed9393319034e533872bab41dc1d"
+  },
+  {
+    "id": "ligo",
+    "mode": "repository",
+    "repo": "VITA-Group/LiGO",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "LICENSE",
+      "docs"
+    ],
+    "baseline": "68e657d61868919ecc2f494d71974190768a8dab"
+  },
+  {
+    "id": "llamafactory",
+    "mode": "repository",
+    "repo": "hiyouga/LlamaFactory",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "LICENSE",
+      "pyproject.toml",
+      "src",
+      "docs"
+    ],
+    "baseline": "193bad5132223572365b02d89ebe49af98fcde89"
+  },
+  {
+    "id": "optuna",
+    "mode": "repository",
+    "repo": "optuna/optuna",
+    "branch": "master",
+    "watch": [
+      "README.md",
+      "LICENSE",
+      "LICENSE_THIRD_PARTY",
+      "pyproject.toml",
+      "optuna"
+    ],
+    "baseline": "9fa7c90e431008144a828c90b4e09c5a347df06e"
+  },
+  {
+    "id": "lm-evaluation-harness",
+    "mode": "repository",
+    "repo": "EleutherAI/lm-evaluation-harness",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "LICENSE.md",
+      "pyproject.toml",
+      "lm_eval",
+      "docs"
+    ],
+    "baseline": "65a25f43a712bceced763bcb2a1e31e16936253f"
+  },
+  {
+    "id": "meta-sam-3d-body",
+    "mode": "repository",
+    "repo": "facebookresearch/sam-3d-body",
+    "branch": "main",
+    "watch": [
+      "README.md",
+      "LICENSE",
+      "INSTALL.md"
+    ],
+    "baseline": "b5c765a0d89d789985e186d396315e7590887b94"
+  }
+]

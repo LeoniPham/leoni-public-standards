@@ -1,0 +1,27 @@
+name: One-off public reference trial
+on:
+  push:
+    branches: ['trial/public-references-19-r01']
+    paths: ['.github/workflows/public-reference-trial.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.repository_id == '1520161733' && github.ref == 'refs/heads/trial/public-references-19-r01' && !github.event.repository.private && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify original, then run controlled examples
+        run: |
+          node --version
+          node --test --test-reporter=spec monitor.test.mjs trial/read.test.mjs
+      - name: Two independent observations and offline holds
+        env:
+          READ_TOKEN: ${{ github.token }}
+        run: node trial/read.mjs
+      - name: Verify original files
+        if: always()
+        run: test -z "$(git status --porcelain)"
