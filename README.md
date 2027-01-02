@@ -2,11 +2,20 @@
 
 [![Daily standards check](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml/badge.svg?branch=main)](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-[Latest report](STATUS.md) · [Machine-readable catalogue](catalogue.json) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
+[Latest report](STATUS.md) · [Previous reports](https://github.com/LeoniPham/leoni-public-standards/commits/main/STATUS.md) · [Run history](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml)
 
-This catalogue follows 25 public references for people who build and test AI-assisted workflows. It links to the publishers, records what changed and gives each reference a practical test. **Every change requires review before adoption.** The monitor has no connection to live project files or operating instructions.
+**55 references** for people who build and test AI-assisted workflows. The daily report covers 25 sources. The other 30 are grouped by priority for manual review. Each entry links to its publisher and poses a practical question. **Every change requires review before adoption.**
 
-## P1 · Common standards and tools
+| Review method | Browse by topic | Data |
+| --- | --- | --- |
+| [Daily monitoring](#daily-monitoring) · 25 | Common tools, 3D exchange, human modelling and specialist references | [catalogue.json](catalogue.json) |
+| [Manual review](#manual-review) · 30 | [Essential](#priority-1--essential) · [Technical and operational](#priority-2--technical-and-operational) · [Professional disciplines](#priority-3--professional-disciplines) | [manual-references.json](manual-references.json) |
+
+## Daily monitoring
+
+The monitor records upstream changes for these 25 sources. It has no connection to live project files or operating instructions.
+
+### P1 · Common standards and tools
 
 | Source | What to check |
 | --- | --- |
@@ -17,7 +26,7 @@ This catalogue follows 25 public references for people who build and test AI-ass
 | [OpenAI Plugins](https://github.com/openai/plugins) · [Google Drive example](https://github.com/openai/plugins/tree/main/plugins/google-drive) | Can a reviewer identify the skills and app connections a package requires? |
 | [Plugin Eval](https://github.com/openai/plugins/tree/main/plugins/plugin-eval) | Does removing repeated instructions reduce a sample skill's size while preserving its required steps? |
 
-## P1 · 3D exchange, drawings and integrations
+### P1 · 3D exchange, drawings and integrations
 
 | Source | What to check |
 | --- | --- |
@@ -29,7 +38,7 @@ This catalogue follows 25 public references for people who build and test AI-ass
 | [Google Antigravity MCP](https://antigravity.google/docs/mcp/) | Does a sample connection expose only the intended tools? |
 | [Meshy API deprecations](https://docs.meshy.ai/en/api/deprecations) | Which models or parameters need a replacement test before their retirement date? |
 
-## P1 · Human modelling, computer vision and biomechanics
+### P1 · Human modelling, computer vision and biomechanics
 
 | Source | What to check |
 | --- | --- |
@@ -44,7 +53,7 @@ This catalogue follows 25 public references for people who build and test AI-ass
 
 A public link gives reviewers a place to check the terms for each component. Confirm rights to code, model data and exported assets separately before reuse.
 
-## P2 · Specialist references
+### P2 · Specialist references
 
 | Source | What to check |
 | --- | --- |
@@ -55,9 +64,62 @@ A public link gives reviewers a place to check the terms for each component. Con
 
 For Blender, the report tracks the official source mirror. A revision identifies a development snapshot. Check the [Blender downloads page](https://www.blender.org/download/) for stable builds.
 
+## Manual review
+
+These 30 references sit outside the daily report. Check the relevant publisher when a version, use case, jurisdiction or licence changes. Priority indicates the review order. It does not grant permission to use a method or certify a result.
+
+The four entries marked **†** were identified from publisher search extracts only. Read the current full guidance before relying on those details.
+
+### Priority 1 · Essential
+
+| Source | What to check |
+| --- | --- |
+| [Google Drive · File identity](https://developers.google.com/workspace/drive/api/reference/rest/v3/files) | Can you distinguish two files with the same name by ID and parent, then verify the version and any available checksum? |
+| [Google Drive · Listing files](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list) | Does the inventory include the last page and flag an incomplete search before anyone relies on the count? |
+| [Google Drive · Revisions](https://developers.google.com/workspace/drive/api/guides/manage-revisions) | Can you retrieve the intended revision of a sample file and confirm its contents before relying on version history? |
+| [Google Drive · Trash and restore](https://developers.google.com/workspace/drive/api/guides/delete) | Can you recover a disposable test file from the trash and verify its identity, location and contents? |
+| [LayOut · Templates](https://help.sketchup.com/en/layout/creating-template-layout) | Does a new document inherit the intended paper size, title block and page settings without carrying over sample project details? |
+| [LayOut · Scrapbooks](https://help.sketchup.com/en/layout/working-scrapbooks-reusable-entities) | Does a symbol inserted from a scrapbook retain its expected size and appearance in an exported sheet? |
+| [LayOut · Model references](https://help.sketchup.com/en/layout/managing-model-references) | After updating a linked model, do all affected viewports show the new geometry and retain their intended views? |
+| [Wix Editor · Page permissions](https://support.wix.com/en/article/wix-editor-applying-page-permissions) | Can the intended audience open a restricted sample page while signed-out visitors are turned away? |
+| [Wix Velo · Authorisation](https://dev.wix.com/docs/develop-websites/articles/coding-with-velo/authorization/about-authorization) | Does the backend enforce the required role for a sample operation even when the page hides the control? |
+| [OWASP · Authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Does each protected resource deny access by default and allow only the actions granted to the test user? |
+
+### Priority 2 · Technical and operational
+
+| Source | What to check |
+| --- | --- |
+| [GitHub · Commit comments](https://docs.github.com/en/rest/commits/comments) | Can you trace a review comment to its author, exact commit and most recent edit? |
+| [GitHub Actions · Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | Which events and paths start a job, and does each job have only the permissions it needs? |
+| [Google Antigravity · Swarm (preview)](https://antigravity.google/docs/swarm/) | Can the coordinator identify each worker’s assignment, result and unresolved work before combining the results? |
+| [Blender · File compatibility](https://developer.blender.org/docs/handbook/guidelines/compatibility_handling_for_blend_files/) **†** | When a copy of a .blend file is opened in the target version, which data or features change? |
+| [LayOut · Perspective and scale](https://help.sketchup.com/en/layout/perspective-and-scale) | Is the view suitable for a scaled drawing, and does a known length print at the intended scale? |
+| [SketchUp for iPad · Scan-to-Design (Labs)](https://help.sketchup.com/en/sketchup-ipad/scan-design-sketchup-labs) | Do the captured room dimensions and openings agree with independent measurements? |
+| [CloudCompare · Align](https://www.cloudcompare.org/doc/wiki/index.php/Align) | After matching point pairs, how far do independent check points fall from their known positions? |
+| [QGIS 3.44 · Georeferencer](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/georeferencer.html) | Do known points outside the control set land in the expected positions in the target coordinate system? |
+| [PostGIS · ST_Distance](https://www.postgis.net/docs/ST_Distance.html) | For two test geometries in the same projected coordinate system, does the minimum separation match the known gap in the expected units? |
+| [SketchUp · Match Photo](https://help.sketchup.com/en/sketchup/matching-photo-model-or-model-photo) | Do the model axes and a known dimension agree with the photograph before you infer other geometry? |
+
+### Priority 3 · Professional disciplines
+
+| Source | What to check |
+| --- | --- |
+| [Planning Victoria · Planning property report](https://www.planning.vic.gov.au/planning-schemes/planning-property-report) **†** | Does the report identify the right parcel and the zones and overlays to check against the current planning scheme? |
+| [Planning Victoria · Small second homes](https://www.planning.vic.gov.au/guides-and-resources/guides/all-guides/residential-development/small-second-dwellings) **†** | Which site conditions and local controls need checking before drawing a conclusion about permits? |
+| [Land Use Victoria · Property and land titles](https://www.land.vic.gov.au/land-registration/for-individuals/property-and-land-titles-information) **†** | Which title, plan and registered instruments are needed to check the parcel and its restrictions? |
+| [Victoria Health · Registered premises](https://www.health.vic.gov.au/infectious-diseases/information-for-registered-premises-and-environmental-health-officers) | Which premises category applies, and which hygiene and registration questions need confirmation with the relevant authority? |
+| [Blum Australia · Cabinet Configurator](https://www.blum.com/au/en/services/planning-construction-product-selection/cabinet-configurator/) | For a supported cabinet, do the specified fittings fit without collisions throughout the opening range? |
+| [OpenCutList · Parts List](https://docs.opencutlist.org/features/parts/parts-list) | Do part counts, materials and thicknesses reconcile with a cabinet of known construction? |
+| [OpenCutList · Estimate](https://docs.opencutlist.org/features/parts/report) | Can you reproduce the estimated cost and weight from a sample parts list, unit prices and material properties? |
+| [Austroads · Geometric design (AGRD03-26)](https://austroads.gov.au/publications/road-design/agrd03) | Which alignment, grade and cross-section criteria need checking for the road type and local authority? |
+| [Austroads · Road drainage (AGRD05A-24)](https://austroads.gov.au/publications/road-design/agrd05a) | Can a reviewer trace surface runoff to the drainage network and identify which design assumptions need confirmation? |
+| [Meta · SAM 3D Body](https://github.com/facebookresearch/sam-3d-body) | Do the code and model terms permit the intended use, and can the selected checkpoint reproduce a known synthetic pose? |
+
+For planning, health and engineering work, confirm the applicable edition, local requirements and professional review. Check access and reuse terms separately for standards, software, datasets and model weights.
+
 ## Reading the daily report
 
-GitHub Actions runs at **9 am Melbourne time** each day, including daylight saving, and when the catalogue or monitor changes on `main`. GitHub can delay scheduled jobs. Maintainers can also select **Run workflow** in [Actions](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml). Check the date of the latest report if the schedule seems to have stopped. GitHub may [pause scheduled workflows after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+GitHub Actions runs at **9 am Melbourne time** each day, including daylight saving, and when `catalogue.json`, the monitor, its tests or the workflow changes on `main`. GitHub can delay scheduled jobs. Maintainers can also select **Run workflow** in [Actions](https://github.com/LeoniPham/leoni-public-standards/actions/workflows/daily.yml). Check the date of the latest report if the schedule seems to have stopped. GitHub may [pause scheduled workflows after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 | Result | Meaning |
 | --- | --- |
@@ -66,7 +128,7 @@ GitHub Actions runs at **9 am Melbourne time** each day, including daylight savi
 | Changed | Review the listed differences. A new upstream commit by itself does not establish a new release. |
 | Unavailable | The check could not verify this source. The previous verified values remain visible. The workflow signals a failure and retries at the next run. |
 
-The [catalogue](catalogue.json) records the reference selected for review, the paths to check and licence notes. The [observation log](state.json) records the last successful measurements and the 30 most recent changes. Git history retains earlier reports. The questions above are for human review. Monitoring does not run external projects or certify their behaviour.
+The [daily catalogue](catalogue.json) records the reference selected for monitoring, the paths to check and licence notes. The [observation log](state.json) records the last successful measurements and the 30 most recent changes. Git history retains earlier reports. For the full list, combine the two JSON arrays by unique `id`. Only entries in `catalogue.json` have daily checks. The questions above are for human review. Monitoring does not run external projects or certify their behaviour.
 
 ### What triggers a review
 

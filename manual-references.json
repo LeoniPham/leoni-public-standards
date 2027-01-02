@@ -1,0 +1,369 @@
+[
+  {
+    "id": "drive-file-identity",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Google Drive · File identity",
+    "kind": "Drive API v3",
+    "links": [
+      "https://developers.google.com/workspace/drive/api/reference/rest/v3/files"
+    ],
+    "example": "Can you distinguish two files with the same name by ID and parent, then verify the version and any available checksum?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "drive-files-list",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Google Drive · Listing files",
+    "kind": "Drive API v3, files.list",
+    "links": [
+      "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list"
+    ],
+    "example": "Does the inventory include the last page and flag an incomplete search before anyone relies on the count?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "drive-revisions",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Google Drive · Revisions",
+    "kind": "Drive API v3",
+    "links": [
+      "https://developers.google.com/workspace/drive/api/guides/manage-revisions"
+    ],
+    "example": "Can you retrieve the intended revision of a sample file and confirm its contents before relying on version history?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "drive-trash-restore",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Google Drive · Trash and restore",
+    "kind": "Drive API v3",
+    "links": [
+      "https://developers.google.com/workspace/drive/api/guides/delete"
+    ],
+    "example": "Can you recover a disposable test file from the trash and verify its identity, location and contents?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "layout-templates",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "LayOut · Templates",
+    "kind": "Drawing setup",
+    "links": [
+      "https://help.sketchup.com/en/layout/creating-template-layout"
+    ],
+    "example": "Does a new document inherit the intended paper size, title block and page settings without carrying over sample project details?",
+    "publisherDate": "Sep 29, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "layout-scrapbooks",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "LayOut · Scrapbooks",
+    "kind": "Reusable drawing elements",
+    "links": [
+      "https://help.sketchup.com/en/layout/working-scrapbooks-reusable-entities"
+    ],
+    "example": "Does a symbol inserted from a scrapbook retain its expected size and appearance in an exported sheet?",
+    "publisherDate": "Sep 29, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "layout-model-references",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "LayOut · Model references",
+    "kind": "Linked models",
+    "links": [
+      "https://help.sketchup.com/en/layout/managing-model-references"
+    ],
+    "example": "After updating a linked model, do all affected viewports show the new geometry and retain their intended views?",
+    "publisherDate": "Dec 4, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "wix-page-permissions",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Wix Editor · Page permissions",
+    "kind": "Page access",
+    "links": [
+      "https://support.wix.com/en/article/wix-editor-applying-page-permissions"
+    ],
+    "example": "Can the intended audience open a restricted sample page while signed-out visitors are turned away?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "wix-velo-authorization",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "Wix Velo · Authorisation",
+    "kind": "Backend access",
+    "links": [
+      "https://dev.wix.com/docs/develop-websites/articles/coding-with-velo/authorization/about-authorization"
+    ],
+    "example": "Does the backend enforce the required role for a sample operation even when the page hides the control?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "owasp-authorization",
+    "priority": "P1",
+    "group": "Essential",
+    "title": "OWASP · Authorisation",
+    "kind": "Resource access",
+    "links": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    ],
+    "example": "Does each protected resource deny access by default and allow only the actions granted to the test user?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "github-commit-comments",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "GitHub · Commit comments",
+    "kind": "REST API",
+    "links": [
+      "https://docs.github.com/en/rest/commits/comments"
+    ],
+    "example": "Can you trace a review comment to its author, exact commit and most recent edit?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "github-actions-workflows",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "GitHub Actions · Workflow syntax",
+    "kind": "Automation",
+    "links": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    ],
+    "example": "Which events and paths start a job, and does each job have only the permissions it needs?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "antigravity-swarm",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "Google Antigravity · Swarm (preview)",
+    "kind": "Agent coordination",
+    "links": [
+      "https://antigravity.google/docs/swarm/"
+    ],
+    "example": "Can the coordinator identify each worker’s assignment, result and unresolved work before combining the results?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "blender-blend-compatibility",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "Blender · File compatibility",
+    "kind": "File versions",
+    "links": [
+      "https://developer.blender.org/docs/handbook/guidelines/compatibility_handling_for_blend_files/"
+    ],
+    "example": "When a copy of a .blend file is opened in the target version, which data or features change?",
+    "evidence": "Publisher search extract only"
+  },
+  {
+    "id": "layout-perspective-scale",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "LayOut · Perspective and scale",
+    "kind": "Drawing scale",
+    "links": [
+      "https://help.sketchup.com/en/layout/perspective-and-scale"
+    ],
+    "example": "Is the view suitable for a scaled drawing, and does a known length print at the intended scale?",
+    "publisherDate": "Sep 29, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "sketchup-scan-to-design",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "SketchUp for iPad · Scan-to-Design (Labs)",
+    "kind": "LiDAR capture",
+    "links": [
+      "https://help.sketchup.com/en/sketchup-ipad/scan-design-sketchup-labs"
+    ],
+    "example": "Do the captured room dimensions and openings agree with independent measurements?",
+    "publisherDate": "Sep 29, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "cloudcompare-align",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "CloudCompare · Align",
+    "kind": "Point cloud registration",
+    "links": [
+      "https://www.cloudcompare.org/doc/wiki/index.php/Align"
+    ],
+    "example": "After matching point pairs, how far do independent check points fall from their known positions?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "qgis-georeferencer",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "QGIS 3.44 · Georeferencer",
+    "kind": "Spatial alignment",
+    "links": [
+      "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/georeferencer.html"
+    ],
+    "example": "Do known points outside the control set land in the expected positions in the target coordinate system?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "postgis-st-distance",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "PostGIS · ST_Distance",
+    "kind": "Planar distance",
+    "links": [
+      "https://www.postgis.net/docs/ST_Distance.html"
+    ],
+    "example": "For two test geometries in the same projected coordinate system, does the minimum separation match the known gap in the expected units?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "sketchup-match-photo",
+    "priority": "P2",
+    "group": "Technical and operational",
+    "title": "SketchUp · Match Photo",
+    "kind": "Camera matching",
+    "links": [
+      "https://help.sketchup.com/en/sketchup/matching-photo-model-or-model-photo"
+    ],
+    "example": "Do the model axes and a known dimension agree with the photograph before you infer other geometry?",
+    "publisherDate": "Dec 18, 2026",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "victoria-planning-report",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Planning Victoria · Planning property report",
+    "kind": "Property screening",
+    "links": [
+      "https://www.planning.vic.gov.au/planning-schemes/planning-property-report"
+    ],
+    "example": "Does the report identify the right parcel and the zones and overlays to check against the current planning scheme?",
+    "evidence": "Publisher search extract only"
+  },
+  {
+    "id": "victoria-small-second-homes",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Planning Victoria · Small second homes",
+    "kind": "Residential planning",
+    "links": [
+      "https://www.planning.vic.gov.au/guides-and-resources/guides/all-guides/residential-development/small-second-dwellings"
+    ],
+    "example": "Which site conditions and local controls need checking before drawing a conclusion about permits?",
+    "evidence": "Publisher search extract only"
+  },
+  {
+    "id": "victoria-land-titles",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Land Use Victoria · Property and land titles",
+    "kind": "Land records",
+    "links": [
+      "https://www.land.vic.gov.au/land-registration/for-individuals/property-and-land-titles-information"
+    ],
+    "example": "Which title, plan and registered instruments are needed to check the parcel and its restrictions?",
+    "evidence": "Publisher search extract only"
+  },
+  {
+    "id": "victoria-registered-premises",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Victoria Health · Registered premises",
+    "kind": "Premises and hygiene",
+    "links": [
+      "https://www.health.vic.gov.au/infectious-diseases/information-for-registered-premises-and-environmental-health-officers"
+    ],
+    "example": "Which premises category applies, and which hygiene and registration questions need confirmation with the relevant authority?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "blum-cabinet-configurator",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Blum Australia · Cabinet Configurator",
+    "kind": "Fittings and clearances",
+    "links": [
+      "https://www.blum.com/au/en/services/planning-construction-product-selection/cabinet-configurator/"
+    ],
+    "example": "For a supported cabinet, do the specified fittings fit without collisions throughout the opening range?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "opencutlist-parts",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "OpenCutList · Parts List",
+    "kind": "Cut lists",
+    "links": [
+      "https://docs.opencutlist.org/features/parts/parts-list"
+    ],
+    "example": "Do part counts, materials and thicknesses reconcile with a cabinet of known construction?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "opencutlist-estimate",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "OpenCutList · Estimate",
+    "kind": "Cost and weight",
+    "links": [
+      "https://docs.opencutlist.org/features/parts/report"
+    ],
+    "example": "Can you reproduce the estimated cost and weight from a sample parts list, unit prices and material properties?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "austroads-road-geometry",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Austroads · Geometric design (AGRD03-26)",
+    "kind": "Road design, edition 4.0",
+    "links": [
+      "https://austroads.gov.au/publications/road-design/agrd03"
+    ],
+    "example": "Which alignment, grade and cross-section criteria need checking for the road type and local authority?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "austroads-road-drainage",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Austroads · Road drainage (AGRD05A-24)",
+    "kind": "Drainage design, edition 2.2",
+    "links": [
+      "https://austroads.gov.au/publications/road-design/agrd05a"
+    ],
+    "example": "Can a reviewer trace surface runoff to the drainage network and identify which design assumptions need confirmation?",
+    "evidence": "Publisher page"
+  },
+  {
+    "id": "meta-sam-3d-body",
+    "priority": "P3",
+    "group": "Professional disciplines",
+    "title": "Meta · SAM 3D Body",
+    "kind": "Body reconstruction",
+    "links": [
+      "https://github.com/facebookresearch/sam-3d-body"
+    ],
+    "example": "Do the code and model terms permit the intended use, and can the selected checkpoint reproduce a known synthetic pose?",
+    "reference": "b5c765a0d89d789985e186d396315e7590887b94",
+    "evidence": "Publisher page"
+  }
+]
