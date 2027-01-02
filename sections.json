@@ -1,0 +1,182 @@
+[
+  {
+    "id": "S01",
+    "title": "Management and records",
+    "scope": "Business operations, project governance, information quality, filing, recovery and review history.",
+    "topics": {
+      "Data quality": [
+        "json-schema"
+      ],
+      "File control": [
+        "drive-file-identity",
+        "drive-files-list",
+        "drive-revisions",
+        "drive-trash-restore"
+      ],
+      "Review records": [
+        "github-commit-comments"
+      ]
+    }
+  },
+  {
+    "id": "S02",
+    "title": "AI and automation",
+    "scope": "Agent instructions, skills, tools, evaluation, orchestration and repeatable workflows.",
+    "topics": {
+      "Instructions": [
+        "agents-md",
+        "agent-skills"
+      ],
+      "Plugins": [
+        "plugin-catalogue",
+        "plugin-eval"
+      ],
+      "Coordination": [
+        "agents-sdk",
+        "antigravity-swarm"
+      ],
+      "Workflows": [
+        "github-actions-workflows"
+      ]
+    }
+  },
+  {
+    "id": "S03",
+    "title": "Software and security",
+    "scope": "Software interfaces, integrations, web services, permissions, privacy and access control.",
+    "topics": {
+      "Connections": [
+        "mcp",
+        "antigravity-mcp"
+      ],
+      "API changes": [
+        "meshy-api"
+      ],
+      "Access control": [
+        "wix-page-permissions",
+        "wix-velo-authorization",
+        "owasp-authorization"
+      ]
+    }
+  },
+  {
+    "id": "S04",
+    "title": "Planning and compliance",
+    "scope": "Land use, property rights, permits, regulations, public health and safety obligations.",
+    "topics": {
+      "Planning": [
+        "victoria-planning-report",
+        "victoria-small-second-homes"
+      ],
+      "Land records": [
+        "victoria-land-titles"
+      ],
+      "Public health": [
+        "victoria-registered-premises"
+      ]
+    }
+  },
+  {
+    "id": "S05",
+    "title": "Survey and spatial data",
+    "scope": "Site capture, measurements, coordinate systems, mapping and spatial analysis.",
+    "topics": {
+      "Site capture": [
+        "sketchup-scan-to-design",
+        "sketchup-match-photo"
+      ],
+      "Alignment": [
+        "cloudcompare-align",
+        "qgis-georeferencer"
+      ],
+      "Distance": [
+        "postgis-st-distance"
+      ]
+    }
+  },
+  {
+    "id": "S06",
+    "title": "Design and documentation",
+    "scope": "Design methods, authoring tools, model organisation, drawings, specifications and issue sets.",
+    "topics": {
+      "Model authoring": [
+        "sketchup-releases",
+        "sketchup"
+      ],
+      "Drawing resources": [
+        "layout-templates",
+        "layout-scrapbooks"
+      ],
+      "Linked views": [
+        "layout-model-references",
+        "layout-perspective-scale"
+      ],
+      "Dimensions": [
+        "layout-dimensions"
+      ]
+    }
+  },
+  {
+    "id": "S07",
+    "title": "Visualisation and media",
+    "scope": "3D exchange, materials, rendering, photography, video, sound and presentations.",
+    "topics": {
+      "3D exchange": [
+        "gltf",
+        "sketchup-glb"
+      ],
+      "Materials": [
+        "openpbr"
+      ],
+      "Production tools": [
+        "blender",
+        "blender-blend-compatibility"
+      ]
+    }
+  },
+  {
+    "id": "S08",
+    "title": "Science and simulation",
+    "scope": "Computer vision, human modelling, motion, biomechanics, experiments and predictive models.",
+    "topics": {
+      "Computer vision": [
+        "opencv",
+        "mediapipe"
+      ],
+      "Body reconstruction": [
+        "meta-sam-3d-body",
+        "smpl-x",
+        "mhr"
+      ],
+      "Human models": [
+        "humanoit",
+        "anny",
+        "mpfb2"
+      ],
+      "Biomechanics": [
+        "muskemo"
+      ]
+    }
+  },
+  {
+    "id": "S09",
+    "title": "Engineering and production",
+    "scope": "Infrastructure, physical systems, construction, fabrication, procurement and cost estimates.",
+    "topics": {
+      "Civil engineering": [
+        "austroads-road-geometry",
+        "austroads-road-drainage"
+      ],
+      "Assembly": [
+        "physical-engineering",
+        "blum-cabinet-configurator"
+      ],
+      "Fabrication": [
+        "opencutlist-parts"
+      ],
+      "Estimating": [
+        "opencutlist-estimate"
+      ]
+    }
+  }
+]
